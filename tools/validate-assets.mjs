@@ -1,0 +1,5 @@
+import assert from "node:assert/strict";import {access} from "node:fs/promises";import {assets,rooms,people} from "../site/world.mjs";import {W,H} from "../site/scene.mjs";
+for(const r of rooms){assert(r.cameraId);assert.equal(new Set(r.objects.map(o=>o.id)).size,r.objects.length);for(const o of r.objects){assert(o.x>=0&&o.y>=0&&o.w>0&&o.h>0&&o.x+o.w<=W&&o.y+o.h<=H,o.id);if(o.asset)assert(assets[o.asset]);if(o.action==="door")assert(rooms.some(x=>x.id===o.target&&x.building===r.building))}if(r.background)assert(assets[r.background])}
+for(const n of people){if(n.sprite)assert(assets[n.sprite]);for(const k of ["home","work","evening"])assert(rooms.some(r=>r.id===n[k]))}
+for(const [id,a] of Object.entries(assets)){assert(/^assets\/[a-z0-9_/-]+\.(webp|png)$/.test(a.path),id);assert(Number.isInteger(a.width)&&a.width>0&&Number.isInteger(a.height)&&a.height>0,id);await access("site/"+a.path)}
+console.log("Scene contracts validated:",rooms.length,"rooms;",Object.keys(assets).length,"assets");

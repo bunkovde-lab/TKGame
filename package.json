@@ -1,0 +1,15 @@
+{
+  "name": "tkgame-sandbox",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "test:browser": "playwright test",
+    "validate:assets": "node tools/validate-assets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1"
+  }
+}
