@@ -9,7 +9,7 @@ import {
 import { asset, escape as esc, image, loadAssets } from "./campaign-assets.mjs";
 import { cityMap } from "./campaign-map.mjs";
 import { cityDistance } from "./campaign-atlas.mjs";
-import { handsetView, pendingCall, unreadCount } from "./campaign-phone.mjs";
+import { handsetView, liveCall, pendingCall, unreadCount } from "./campaign-phone.mjs";
 import { sceneArt } from "./campaign-scene.mjs";
 
 const $ = id => document.getElementById(id);
@@ -44,6 +44,7 @@ let zoom = 1;
 let center = null;
 let showRoute = true;
 let phonePages = [{ app: "home" }];
+let callTicker = null;
 let mapRatio = 1.33;
 let currentModule = null;
 let drag = null;
@@ -299,6 +300,42 @@ function packagesView() {
       ${state.violations.length ? `<p>Записи о нарушениях: ${state.violations.length}. ${state.flags.disclosed ? "Переданы прокурору." : "Требуют раскрытия."}</p>` : ""}`)}`;
 }
 
+function syncCallTimer() {
+  clearInterval(callTicker);
+  callTicker = null;
+  const field = handset.querySelector("[data-call-timer]");
+  if (!field) return;
+  const started = phonePages.at(-1).started;
+  const tick = () => {
+    const seconds = Math.floor((performance.now() - started) / 1000);
+    field.textContent = [Math.floor(seconds / 60), seconds % 60].map(part => String(part).padStart(2, "0")).join(":");
+  };
+  tick();
+  callTicker = setInterval(tick, 1000);
+}
+
+function focusCallLine() {
+  const line = handset.querySelector(".phone-spoken");
+  if (!line) return;
+  handset.querySelector(".phone-content").scrollTop = 0;
+  line.focus({ preventScroll: true });
+}
+
+function startCall(id, scene) {
+  if (scene) phonePages.pop();
+  openHandset({ ...liveCall(id, scene), started: performance.now() });
+  focusCallLine();
+}
+
+function hangup() {
+  const page = phonePages.at(-1);
+  if (page.app !== "live") return;
+  phonePages.pop();
+  if (page.scene && page.choice !== undefined) phonePages.push({ app: "calls" });
+  renderHandset();
+  handset.querySelector(".phone-back, .phone-dismiss")?.focus();
+}
+
 function renderHandset() {
   const page = phonePages.at(-1);
   const old = handset.querySelector(".phone-content");
@@ -307,6 +344,7 @@ function renderHandset() {
   const content = handset.querySelector(".phone-content");
   if (scroll !== null) content.scrollTop = scroll;
   else if (page.app === "thread") content.scrollTop = content.scrollHeight;
+  syncCallTimer();
 }
 
 function openHandset(page, reset = false) {
@@ -421,7 +459,6 @@ function openModal(title, content, eyebrow = "") {
 
 function showDialogue(id, remote = false) {
   const scene = scenes[id];
-  if (id === "S01") playSignal("call");
   const status = scene && sceneStatus(state, scene);
   if (!scene || status && !(remote && status === "Доступен запрос через дежурного")) {
     setNotice(status || "Сцена недоступна.");
@@ -501,10 +538,32 @@ document.addEventListener("click", event => {
       openHandset({ app: "thread", id });
       return renderPhoneBadge();
     case "phone-incoming":
-      return pendingCall(state) && openHandset({ app: "incoming", id: "P02" });
+      if (!pendingCall(state)) return;
+      playSignal("call");
+      return openHandset({ app: "incoming", id: "P02" });
     case "phone-answer":
-      if (pendingCall(state)) showDialogue("S01");
+      if (phonePages.at(-1).app === "incoming" && pendingCall(state)) startCall("P02", "S01");
       return;
+    case "phone-next": {
+      const call = phonePages.at(-1);
+      if (call.app !== "live" || call.beat >= call.lines.length - 1) return;
+      call.beat++;
+      renderHandset();
+      return focusCallLine();
+    }
+    case "phone-choice": {
+      const call = phonePages.at(-1);
+      if (call.app !== "live" || !call.scene || call.choice !== undefined || call.beat !== call.lines.length - 1) return;
+      const index = Number(id);
+      const choice = scenes[call.scene].choices[index];
+      if (!choice || !update({ type: "scene", id: call.scene, choice: index }, false)) return;
+      call.choice = index;
+      call.lines.push(["P01", choice.label], [call.id, choice.reply]);
+      call.beat++;
+      render();
+      return focusCallLine();
+    }
+    case "phone-hangup": return hangup();
     case "phone-home":
       phonePages = [{ app: "home" }];
       return renderHandset();
@@ -532,10 +591,6 @@ document.addEventListener("click", event => {
       const [scene, index] = id.split(":");
       if (update({ type: "scene", id: scene, choice: Number(index), remote: action === "choose-remote" })) {
         if (scene === "S02") { selected = "harbor"; center = null; }
-        if (scene === "S01" && handset.open) {
-          phonePages = [{ app: "home" }, { app: "calls" }];
-          renderHandset();
-        }
         const current = scenes[scene];
         const speaker = ["S16", "S36"].includes(scene) && current.cast[1] ? current.cast[1] : current.cast[0];
         openModal(current.label, `<div class="dialog-speaker">${portrait(speaker)}
@@ -593,8 +648,9 @@ document.addEventListener("click", event => {
       return;
     case "call":
       if (id === "P02" && pendingCall(state)) return openHandset({ app: "incoming", id });
-      if (update({ type: "call", id })) return openHandset({ app: "result", id, result: state.phone.calls.at(-1).result });
-      return;
+      if (!update({ type: "call", id })) return;
+      if (state.phone.calls.at(-1).result === "connected") return startCall(id);
+      return openHandset({ app: "result", id });
     default: return update({ type: action, id });
   }
 });
@@ -689,7 +745,14 @@ for (const type of ["pointerup", "pointercancel"]) document.addEventListener(typ
   if (dragged) setTimeout(() => { dragged = false; }, 0);
 });
 new ResizeObserver(syncMap).observe($("screen"));
+handset.addEventListener("cancel", event => {
+  if (phonePages.at(-1).app !== "live") return;
+  event.preventDefault();
+  hangup();
+});
 handset.addEventListener("close", () => {
+  clearInterval(callTicker);
+  callTicker = null;
   if (document.activeElement === document.body) document.querySelector('.quick [data-view="phone"]')?.focus();
 });
 

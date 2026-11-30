@@ -182,6 +182,7 @@ test("phone data migrates and keeps the result and time of calls", () => {
   state = run(state, "call", { id: "P27" });
   assert.equal(state.phone.calls[0].result, "connected");
   assert.equal(state.phone.calls[0].minute, 445);
+  assert.equal(state.messages.length, 3);
   state = run(state, "scene", { id: "S01", choice: 0 });
   assert.equal(state.phone.calls[1].result, "incoming");
   assert.deepEqual(restore(JSON.stringify(state)), state);

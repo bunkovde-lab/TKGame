@@ -333,8 +333,7 @@ export function act(previous, action) {
       const connected = speakerAvailable(state, id);
       advance(state, 5);
       state.phone.calls.push({ id, minute: state.minute, result: connected ? "connected" : "missed" });
-      state.messages.push({ from: id, text: connected ? "Связь зарегистрирована. Для материалов используйте согласованный запрос." : "Абонент вне смены. Сообщение оставлено.", minute: state.minute });
-      return output(state, "Связь: " + people[id].name);
+      return output(state, connected ? "Связь: " + people[id].name : people[id].name + " не отвечает.");
     }
     case "read":
       if (!has(state.evidence, id)) throw Error("Материал ещё не получен");

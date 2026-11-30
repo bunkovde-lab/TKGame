@@ -1,5 +1,5 @@
 import { people } from "./campaign-world.mjs";
-import { actions } from "./campaign-data.mjs";
+import { actions, scenes } from "./campaign-data.mjs";
 import { day, meets, speakerAvailable, time } from "./campaign-engine.mjs";
 import { escape as esc, image } from "./campaign-assets.mjs";
 import { icon } from "./icons.mjs";
@@ -91,11 +91,10 @@ function home(state) {
   </div>`;
 }
 
-function callScreen(state, page) {
+function callScreen(page) {
   const incoming = page.app === "incoming";
-  const result = page.result === "missed" ? "Абонент не ответил" : "Вызов завершён";
-  return `<div class="phone-call-card phone-voice" aria-live="polite">
-    ${avatar(page.id)}<p class="phone-call-status">${incoming ? "Входящий звонок" : result}</p>
+  return `<div class="phone-call-card phone-voice">
+    ${avatar(page.id)}<p class="phone-call-status">${incoming ? "Входящий звонок" : "Абонент не ответил"}</p>
     <h3>${esc(name(page.id))}</h3>
     <div class="phone-call-controls">
       ${incoming ? control("Ответить", "phone-answer", "", "phone-cta") + control("Позже", "phone-back", "", "phone-secondary") :
@@ -103,25 +102,64 @@ function callScreen(state, page) {
     </div></div>`;
 }
 
+export function liveCall(id, scene) {
+  const openings = {
+    P02: ["Виктория, это я. Есть минута?", "Есть. Если вопрос по делу, давай сверим его в штабе."],
+    P27: ["Мам, это я. Как ты?", "Нормально. Ты сам-то ел сегодня? Перезвони, когда освободишься."],
+  };
+  const [hello, response] = openings[id] || [
+    "Здравствуйте, это Алекс Мерсер. Удобно говорить?",
+    "Да, я на связи. Если вам нужны материалы, пришлите служебный запрос.",
+  ];
+  const story = scenes[scene];
+  return {
+    app: "live", id, scene, beat: 0,
+    lines: story ? [[id, story.line], ...story.phoneOpening] : [["P01", hello], [id, response]],
+  };
+}
+
+function voiceDialogue(state, page) {
+  const [speaker, line] = page.lines[page.beat];
+  const hasNext = page.beat < page.lines.length - 1;
+  const choices = !hasNext && page.scene && page.choice === undefined ? scenes[page.scene].choices : [];
+  return `<section class="phone-live" aria-label="Голосовой разговор">
+    <div class="phone-line-status"><span>На линии</span><span data-call-timer aria-label="Длительность звонка">00:00</span></div>
+    <div class="phone-speakers">
+      ${["P01", page.id].map(id => `<div class="phone-participant ${id === speaker ? "is-speaking" : ""}" data-speaker="${id}">
+        ${avatar(id)}<strong>${esc(name(id))}</strong></div>`).join("")}
+    </div>
+    <div class="phone-wave" aria-hidden="true">${"<i></i>".repeat(7)}</div>
+    <div class="phone-spoken" tabindex="-1"><span>${esc(name(speaker))}</span><p>${esc(line)}</p></div>
+    ${hasNext ? control("Далее", "phone-next", "", "phone-cta") : ""}
+    ${choices.length ? `<div class="phone-replies" aria-label="Реплики Алекса">${choices.map((choice, index) =>
+      meets(state, choice.need) ? control(choice.label, "phone-choice", index, "phone-secondary") : "").join("")}</div>` : ""}
+  </section>`;
+}
+
 export function handsetView(state, page) {
-  const title = page.app === "home" ? "Телефон" : page.app === "requests" ? "Запросы и встречи" :
+  const live = page.app === "live";
+  const title = live ? "Разговор" : page.app === "home" ? "Телефон" : page.app === "requests" ? "Запросы и встречи" :
     (["person", "thread"].includes(page.app) ? name(page.id) : apps[page.app]?.[0] || "Вызов");
   const contents = {
     home: () => home(state), messages: () => inbox(state), thread: () => thread(state, page.id),
     contacts: () => contacts(state), person: () => contact(state, page.id), requests: () => requests(state),
-    calls: () => calls(state), incoming: () => callScreen(state, page), result: () => callScreen(state, page),
+    calls: () => calls(state), incoming: () => callScreen(page), result: () => callScreen(page),
+    live: () => voiceDialogue(state, page),
   }[page.app]();
   const wallpaper = image("BG_handset_wallpaper", "", "handset-wallpaper");
   return `<div class="handset-case">
-    <div class="handset-display">
+    <div class="handset-display${live ? " handset-in-call" : ""}">
       ${wallpaper}<div class="phone-status"><time>${time(state)}</time><span aria-hidden="true" class="phone-notch"></span>
         <span class="phone-indicators" aria-label="Сеть и заряд"><i class="phone-signal"></i><i class="phone-battery"></i></span></div>
       <header class="phone-header">
-        <div class="phone-heading">${page.app !== "home" ? '<button type="button" class="phone-back" data-action="phone-back" aria-label="Назад"><span aria-hidden="true">‹</span></button>' : ""}
-        <h2 id="handset-title">${esc(title)}</h2></div><button type="button" class="phone-dismiss" data-action="phone-close" aria-label="Убрать телефон">×</button>
+        <div class="phone-heading">${!live && page.app !== "home" ? '<button type="button" class="phone-back" data-action="phone-back" aria-label="Назад"><span aria-hidden="true">‹</span></button>' : ""}
+        <h2 id="handset-title">${esc(title)}</h2></div>${live ? "" :
+        '<button type="button" class="phone-dismiss" data-action="phone-close" aria-label="Убрать телефон">×</button>'}
       </header>
       <div class="phone-content" data-phone-page="${page.app}" data-phone-id="${esc(page.id || "")}">${contents}</div>
-      <p class="phone-error" role="status"></p><div class="phone-bottom"><button class="phone-home-button" data-action="phone-home" aria-label="Домой на телефоне"><span></span></button></div>
+      <p class="phone-error" role="status"></p><div class="phone-bottom">${live ?
+        control("Завершить звонок", "phone-hangup", "", "phone-hangup") :
+        '<button class="phone-home-button" data-action="phone-home" aria-label="Домой на телефоне"><span></span></button>'}</div>
     </div>
     ${image("UI_handset_frame", "", "handset-frame")}
   </div>`;
