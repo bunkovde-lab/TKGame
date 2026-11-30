@@ -7,6 +7,7 @@ import { icon } from "./icons.mjs";
 const home = [
   ["L01a", "Прихожая", "door"], ["L01d", "Гостиная", "sofa"], ["L01b", "Кухня", "coffee"],
   ["L01e", "Рабочая зона", "monitor"], ["L01c", "Спальня", "bed"], ["L01f", "Ванная", "bath"],
+  ["L01g", "Выход", "exit"],
 ];
 const hqNames = {
   L04a: "Вестибюль", L04b: "Эллис", L04c: "Коридор", L04d: "Гараж", L04e: "Отдых",
@@ -39,7 +40,7 @@ export function locationDock(state, view) {
     tile({ label: "Выйти из машины", iconId: "exit", action: "leave" }),
   ].join("");
   if (!current) return [
-    tile({ label: openPlace(state, place) ? "Войти" : "Вход закрыт", iconId: "door", key: roomImage(rooms[place.rooms[0]], state), action: "enter", locked: !openPlace(state, place) }),
+    tile({ label: openPlace(state, place) ? "Войти" : "Вход закрыт", iconId: "door", key: roomImage(rooms[place.entrance ?? place.rooms[0]], state), action: "enter", locked: !openPlace(state, place) }),
     ...(state.car.place === state.place ? [tile({ label: "Сесть в автомобиль", iconId: "car", action: "car" })] : []),
     tile({ label: "Карта города", iconId: "map", action: "view", id: "map" }),
   ].join("");

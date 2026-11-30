@@ -240,6 +240,16 @@ export function reachableRooms(state) {
   return queue;
 }
 
+function enterRoom(state, id) {
+  const entry = places[state.place].entrance;
+  const crossing = entry && state.room && (state.room === entry) !== (id === entry);
+  if (crossing) advance(state, 2);
+  state.room = id;
+  state.visits[id] = true;
+  const message = crossing ? (id === entry ? "Вы спустились к подъезду." : "Вы поднялись в квартиру.") : rooms[id].label;
+  return output(state, message, "scene");
+}
+
 export function act(previous, action) {
   const state = structuredClone(previous);
   const { type, id } = action;
@@ -253,17 +263,22 @@ export function act(previous, action) {
       state.marks = state.marks.includes(id) ? state.marks.filter(mark => mark !== id) : [...state.marks, id];
       return output(state, "Отметки обновлены.");
     case "car":
-      if (state.car.inside || state.car.place !== state.place || (state.room && state.room !== "L04d")) {
+      const entrance = places[state.place].entrance;
+      if (state.car.inside || state.car.place !== state.place ||
+          state.room && state.room !== "L04d" && state.room !== entrance) {
         throw Error("Сядьте в автомобиль с улицы или в гараже штаба");
       }
       state.car.inside = true;
       state.room = null;
       return output(state, "Вы в автомобиле.");
     case "exit":
-      if (state.car.inside) state.car.inside = false;
-      else if (state.room && rooms[state.room].objects.some(obj => obj.action === "exit")) state.room = null;
+      if (state.car.inside) {
+        state.car.inside = false;
+        const entrance = places[state.place].entrance;
+        if (entrance) return enterRoom(state, entrance);
+      } else if (state.room && rooms[state.room].objects.some(obj => obj.action === "exit")) state.room = null;
       else throw Error("В этом помещении нет выхода на улицу");
-      return output(state, "Вы вышли на улицу.");
+      return output(state, "Вы вышли на улицу.", "scene");
     case "travel":
       if (!state.car.inside) throw Error("Сначала сядьте в автомобиль");
       if (!has(places, id) || !visiblePlace(state, places[id])) throw Error("Поездка недоступна");
@@ -273,21 +288,22 @@ export function act(previous, action) {
       return output(state, "Прибытие: " + places[id].name, "scene");
     case "enter":
       if (state.room || state.car.inside || !openPlace(state, places[state.place])) throw Error("Сейчас вход закрыт");
-      state.room = places[state.place].rooms[0];
+      const place = places[state.place];
+      state.room = place.entrance ?? place.rooms[0];
       state.visits[state.room] = true;
       if (state.room === "L22") state.flags.marthaVisit = true;
       return output(state, "Вход: " + rooms[state.room].label, "scene");
     case "walk": {
       if (!reachableRooms(state).includes(id)) throw Error("Сюда сейчас нельзя пройти");
       if (state.room === id) return output(state, "", "scene");
-      state.room = id;
-      state.visits[id] = true;
-      return output(state, rooms[id].label, "scene");
+      return enterRoom(state, id);
     }
     case "leave": {
-      const hasExit = reachableRooms(state).some(room => rooms[room].objects.some(item => item.action === "exit"));
-      if (!hasExit && !state.car.inside) throw Error("Выход недоступен");
-      state.car.inside = false;
+      if (state.car.inside) return act(previous, { type: "exit" });
+      const reachable = reachableRooms(state);
+      const entrance = places[state.place].entrance;
+      if (entrance && reachable.includes(entrance)) return enterRoom(state, entrance);
+      if (!reachable.some(room => rooms[room].objects.some(item => item.action === "exit"))) throw Error("Выход недоступен");
       state.room = null;
       return output(state, "Вы вышли на улицу.", "scene");
     }
@@ -299,9 +315,7 @@ export function act(previous, action) {
       if (object.action === "door") {
         const next = rooms[target];
         if (next.access && !meets(state, [next.access])) throw Error("Пока нет согласия или допуска");
-        state.room = target;
-        state.visits[target] = true;
-        return output(state, next.label, "scene");
+        return enterRoom(state, target);
       }
       if (["car", "exit"].includes(object.action)) return act(previous, { type: object.action });
       if (object.action === "scene") {

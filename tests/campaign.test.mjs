@@ -10,17 +10,13 @@ const wait = (state, minutes) => run(state, "wait", { minutes });
 
 function go(state, destination) {
   if (state.place === destination && state.room) return state;
-  while (state.room) {
-    const room = rooms[state.room];
-    const exit = room.objects.find(item => item.action === "exit");
-    state = object(state, exit?.id || room.objects.find(item => item.action === "door").id);
-  }
+  if (state.room) state = run(state, "leave");
   if (state.place !== destination) {
     if (!state.car.inside) state = run(state, "car");
     state = run(state, "travel", { id: destination });
   }
   if (state.car.inside) state = run(state, "exit");
-  return run(state, "enter");
+  return state.room ? state : run(state, "enter");
 }
 
 function scene(state, id, choice = 0, location) {
@@ -195,7 +191,15 @@ test("location strip follows the room graph, preserves saves, and respects acces
   assert.throws(() => run(start, "walk", { id: "L05" }), /Сюда сейчас нельзя пройти/);
   const bath = run(start, "walk", { id: "L01f" });
   assert.equal(restore(JSON.stringify(bath)).room, "L01f");
-  assert.equal(run(bath, "leave").room, null);
+  const outside = run(bath, "leave");
+  assert.equal(outside.room, "L01g");
+  assert.equal(outside.minute, bath.minute + 2);
+  assert.throws(() => run(bath, "car"), /Сядьте/);
+  const parked = run(outside, "car");
+  const returned = run(parked, "exit");
+  assert.equal(returned.room, "L01g");
+  assert.equal(object(returned, "to_l01a").room, "L01a");
+  assert.equal(object(returned, "to_l01a").minute, returned.minute + 2);
   const before = scene(start, "S02");
   assert.throws(() => run(before, "walk", { id: "L16b" }), /Сюда сейчас нельзя пройти/);
 });

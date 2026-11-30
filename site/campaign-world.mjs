@@ -47,6 +47,7 @@ export const places = Object.fromEntries(sites.map(([id, name, district, x, y, i
     number: id === "harbor" ? 17 : roadAddress.number,
   };
   return [id, { id, name, district, icon, access, privateAddress, address,
+    ...(id === "home" ? { entrance: "L01g" } : {}),
     category: id === "home" ? "home" : ["bar", "b1", "bakery"].includes(id) ? "social" : "public",
     hours: { bar: [17, 23], b1: [7, 19], bakery: [7, 15] }[id] }];
 }));
@@ -102,12 +103,13 @@ function room(id, place, label, objects, options = {}) {
 
 export const rooms = Object.fromEntries([
   room("L01a", "home", "Дом Алекса · прихожая", [
-    exit, door("L01b", "Гостиная и кухня"), door("L01c", "Спальня"), prop("keys", "Ключи и жетон", "Вы заберёте ключи и жетон при выходе."),
+    door("L01g", "Спуститься к подъезду"), door("L01b", "Кухня"), door("L01c", "Спальня"),
+    prop("keys", "Ключи и жетон", "Вы заберёте ключи и жетон при выходе."),
   ], { objectSlots: {
-    exit: { x: 0, y: 78, w: 290, h: 860 },
-    to_l01b: { x: 860, y: 158, w: 320, h: 612 },
-    to_l01c: { x: 1290, y: 215, w: 226, h: 537 },
-    keys: { x: 548, y: 539, w: 170, h: 49 },
+    to_l01g: { x: 813, y: 177, w: 333, h: 683, marker: "exit" },
+    to_l01b: { x: 405, y: 176, w: 250, h: 675 },
+    to_l01c: { x: 1414, y: 176, w: 284, h: 675 },
+    keys: { x: 160, y: 691, w: 170, h: 49 },
   } }),
   room("L01b", "home", "Дом Алекса · кухня", [
     door("L01a", "Прихожая"), door("L01d", "Гостиная"),
@@ -156,6 +158,13 @@ export const rooms = Object.fromEntries([
   ], { objectSlots: {
     to_l01c: { x: 0, y: 140, w: 205, h: 701 },
     shower: { x: 1000, y: 254, w: 535, h: 574 },
+  } }),
+  room("L01g", "home", "Дом Алекса · у подъезда", [
+    door("L01a", "Подняться в квартиру"),
+    object("car", "Сесть в автомобиль", "car"),
+  ], { exterior: true, objectSlots: {
+    to_l01a: { x: 1348, y: 329, w: 240, h: 450 },
+    car: { x: 100, y: 532, w: 746, h: 300 },
   } }),
   room("L02", "victoria", "Квартира Виктории", [exit, prop("shelf", "Книжный стеллаж", "На полке ещё лежат скобы и инструкция по сборке.")]),
   room("L03", null, "Служебный автомобиль", [

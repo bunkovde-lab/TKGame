@@ -4,18 +4,6 @@ import { people, rooms } from "./campaign-world.mjs";
 import { iconPath } from "./icons.mjs";
 import { asset, escape, svgImage } from "./campaign-assets.mjs";
 
-// Fixed camera effects are clipped in the same 1920×1080 coordinate system as the art.
-function homeRain(room, ready) {
-  if (room.id !== "L01a" || !ready) return "";
-  const drops = Array.from({ length: 38 }, (_, i) => {
-    const x = 9 + i * 79 % 345, y = 17 + i * 139 % 840;
-    return `<path d="M${x} ${y}l-1 15" style="animation-delay:-${(i % 13) * .21}s"/>`;
-  }).join("");
-  return `<defs><clipPath id="l01a-window"><path d="M0 73L211 130V313L0 270Z M275 65L349 75V837L275 858Z"/></clipPath>
-    <radialGradient id="l01a-light"><stop stop-color="#ffc68a" stop-opacity=".09"/><stop offset="1" stop-color="#ffc68a" stop-opacity="0"/></radialGradient></defs>
-    <g class="home-rain" clip-path="url(#l01a-window)" pointer-events="none">${drops}</g>
-    <ellipse class="home-lamp" cx="468" cy="258" rx="100" ry="168" fill="url(#l01a-light)" pointer-events="none"/>`;
-}
 function artMarker(x, y, label, symbol) {
   return `<g class="scene-marker" transform="translate(${x} ${y})" pointer-events="none">
     <circle r="25" class="scene-hit-area"/><circle r="23" class="scene-marker-body"/>
@@ -36,7 +24,7 @@ export function sceneArt(room, cast, state) {
   const layers = room.objects.map(object => {
     const { id, label, x, y, w, h, z } = object;
     const access = object.action === "door" && rooms[object.target].access;
-    const locked = access && !meets(state, [access]);
+    const locked = access && !meets(state, [access]) || object.action === "car" && state.car.place !== state.place;
     return { z, html: `<g class="scene-target${locked ? " scene-target-locked" : ""}" data-action="object" data-id="${id}" role="button"
       tabindex="0" aria-label="${escape(label)}" ${locked ? 'aria-disabled="true"' : ""}>
       <title>${escape(label)}</title>
@@ -61,6 +49,5 @@ export function sceneArt(room, cast, state) {
     ${svgImage(bg, 0, 0, 1920, 1080)}
     ${layers.sort((a, b) => a.z - b.z).map(layer => layer.html).join("")}
     ${svgImage("FX_" + room.id + "_foreground", 0, 0, 1920, 1080)}
-    ${homeRain(room, ready)}
   </svg>`;
 }

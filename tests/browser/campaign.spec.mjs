@@ -52,7 +52,8 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await page.locator("#handset").getByRole("button", { name: "Убрать телефон" }).click();
   await nav(page, "Квартира");
   await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
-  await main(page).getByRole("button", { name: "Сесть в автомобиль" }).click();
+  await expect(heading(page, "Дом Алекса · у подъезда")).toBeVisible();
+  await object(page, "car");
   await fromCar(page, "b0");
   await expect(heading(page, "Штаб · вестибюль")).toBeVisible();
   await object(page, "to_l04c");
@@ -224,10 +225,8 @@ test("illustrated foyer: published art, calibrated interaction and capture", asy
   await expect(heading(page, "Дом Алекса · прихожая")).toBeVisible();
   const camera = page.locator(".campaign-scene");
   await expect(camera).toHaveClass(/scene-art-ready/);
-  await expect(camera.locator('image[href$="/l01a/bg_day.webp"]')).toHaveCount(1);
-  await expect(camera.locator('image[href$="/l01a/foreground.webp"]')).toHaveCount(1);
+  await expect(camera.locator('image[href$="/l01a/bg_night.webp"]')).toHaveCount(1);
   await expect(camera.locator('image[href$="/l01a/props/keys.webp"]')).toHaveCount(1);
-  await expect(camera.locator(".home-rain")).toBeVisible();
   for (const href of await camera.locator("image").evaluateAll(images => images.map(i => i.getAttribute("href")))) {
     const size = await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth, img.naturalHeight]; }, href);
     expect(size[0]).toBeGreaterThan(0);
@@ -263,5 +262,12 @@ test("apartment cards move the player and keep the call and save connected to th
   await button(page, "Загрузить").click();
   await expect(heading(page, "Дом Алекса · ванная")).toBeVisible();
   await dock(page).getByRole("button", { name: "Выход" }).click();
-  await expect(main(page).getByRole("button", { name: "Сесть в автомобиль" })).toBeVisible();
+  await expect(heading(page, "Дом Алекса · у подъезда")).toBeVisible();
+  await expect(main(page).locator('image[href$="/l01g/bg_night.webp"]')).toHaveCount(1);
+  await expect(dock(page).getByRole("button", { name: "Выход" })).toHaveAttribute("aria-current", "location");
+  await object(page, "car");
+  await dock(page).getByRole("button", { name: "Выйти из машины" }).click();
+  await expect(heading(page, "Дом Алекса · у подъезда")).toBeVisible();
+  await object(page, "to_l01a");
+  await expect(heading(page, "Дом Алекса · прихожая")).toBeVisible();
 });

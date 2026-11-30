@@ -7,7 +7,7 @@
 | Порядок | Ключи | Размеры | Что подготовить |
 | --- | --- | --- | --- |
 | 1 | `BG_MAP_city` | 1800×1100 | Подложка Брейвенпорта из эталона геометрии. Вода, дорожные классы, дворы и здания |
-| 2 | `BG_L07_preview`, `BG_L01a_preview`, `BG_L04a_preview`, `BG_L08a_preview`, `BG_L21_preview` | 768×432 | Набережная, дом Алекса, штаб, бюро экспертиз и кафе. Нейтральный вид улицы или входа |
+| 2 | `BG_L07_preview`, `BG_L01g_preview`, `BG_L04a_preview`, `BG_L08a_preview`, `BG_L21_preview` | 768×432 | Набережная, дом Алекса, штаб, бюро экспертиз и кафе. Нейтральный вид улицы или входа |
 | 3 | `UI_handset_frame`, `BG_handset_wallpaper` | 880×1600, 784×1512 | Прозрачный корпус и отдельные обои экрана |
 | 4 | `UI_handset_app_messages`, `UI_handset_app_contacts`, `UI_handset_app_requests`, `UI_handset_app_calls`, `UI_handset_app_map` | 192×192 | Пять плиток приложений, каждая со своим силуэтом и цветом |
 | 5 | `UI_shell_header`, `UI_shell_sidebar`, `UI_shell_footer`, `UI_sheet_header` | 2048×160, 288×1536, 2048×220, 1440×220 | Фактуры верхней, левой и нижней панелей и верхней части окон |

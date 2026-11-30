@@ -55,7 +55,7 @@ for (const room of Object.values(rooms)) {
     entry(pack, room.background + "_" + variant, base + "bg_" + variant + ".webp", 1920, 1080,
       room.label + ". Камера " + room.cameraId + ". " + description);
   }
-  if (room.place && places[room.place].rooms[0] === room.id) {
+  if (room.place && (places[room.place].entrance ?? places[room.place].rooms[0]) === room.id) {
     entry(pack, room.background + "_preview", base + "preview.webp", 768, 432,
       "Карточка места на карте. " + room.label + (room.sensitive ? ". Нейтральный экстерьер, без тела." : "."));
   }

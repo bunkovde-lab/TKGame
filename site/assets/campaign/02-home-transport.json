@@ -1,17 +1,7 @@
 {
   "assets": {
-    "BG_L01a_day": {
-      "path": "assets/campaign/scenes/l01a/bg_day.webp",
-      "width": 1920,
-      "height": 1080
-    },
     "BG_L01a_night": {
       "path": "assets/campaign/scenes/l01a/bg_night.webp",
-      "width": 1920,
-      "height": 1080
-    },
-    "FX_L01a_foreground": {
-      "path": "assets/campaign/scenes/l01a/foreground.webp",
       "width": 1920,
       "height": 1080
     },
@@ -19,11 +9,6 @@
       "path": "assets/campaign/scenes/l01a/props/keys.webp",
       "width": 340,
       "height": 98
-    },
-    "BG_L01a_preview": {
-      "path": "assets/campaign/scenes/l01a/preview.webp",
-      "width": 768,
-      "height": 432
     },
     "BG_L01d_night": {
       "path": "assets/campaign/scenes/l01d/bg_night.webp",
@@ -49,6 +34,16 @@
       "path": "assets/campaign/scenes/l01f/bg_night.webp",
       "width": 1920,
       "height": 1080
+    },
+    "BG_L01g_night": {
+      "path": "assets/campaign/scenes/l01g/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L01g_preview": {
+      "path": "assets/campaign/scenes/l01g/preview.webp",
+      "width": 768,
+      "height": 432
     }
   }
 }

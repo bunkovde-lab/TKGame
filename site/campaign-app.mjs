@@ -3,7 +3,7 @@ import { icon } from "./icons.mjs";
 import { places, people, rooms, venueLabel } from "./campaign-world.mjs";
 import { actions, evidence, jobs, modules, outcomes, packages, quests, scenes } from "./campaign-data.mjs";
 import {
-  act, day, drive, evaluation, hypotheses, initial, meets, moduleAvailable, openPlace, presentable,
+  act, day, drive, evaluation, hypotheses, initial, meets, moduleAvailable, openPlace, presentable, reachableRooms,
   restore, roomId, sceneListed, sceneStatus, time, visiblePlace,
 } from "./campaign-engine.mjs";
 import { asset, escape as esc, image, loadAssets } from "./campaign-assets.mjs";
@@ -134,12 +134,15 @@ function mapView() {
     [...visible].sort((a, b) => Number(b.id === selected) - Number(a.id === selected) ||
       Number(b.id === "harbor") - Number(a.id === "harbor"));
   const shortlist = new Map(visible.map(place => [place.id, drive(state, place.id)]));
-  const preview = image("BG_" + target.rooms[0] + "_preview", "", "place-preview-image");
+  const preview = image("BG_" + (target.entrance ?? target.rooms[0]) + "_preview", "", "place-preview-image");
   const status = target.privateAddress ? "По записи" : openPlace(state, target) ? "Доступно" : "Закрыто";
   const trip = shortlist.get(target.id);
   const isHere = target.id === state.place;
+  const entrance = places[state.place].entrance;
+  const canWalkToCar = !isHere && entrance && state.car.place === state.place && reachableRooms(state).includes(entrance);
   const primary = state.car.inside && !isHere ? button("Поехать", "travel", target.id, 'class="primary"') :
-    button(isHere ? "К локации" : "К автомобилю", "view", "scene", 'class="primary"');
+    canWalkToCar ? button("К автомобилю", "walk", entrance, 'class="primary"') :
+      button(isHere ? "К локации" : "К автомобилю", "view", "scene", 'class="primary"');
   const contact = placeContacts[target.id];
   return `<div class="map-layout">
     <section class="search-pane">
@@ -199,7 +202,7 @@ function locationActions(room, listed) {
   }).join("");
   const objects = room.objects.map(item => {
     const access = item.action === "door" && rooms[item.target].access;
-    const locked = access && !meets(state, [access]);
+    const locked = access && !meets(state, [access]) || item.action === "car" && state.car.place !== state.place;
     const unavailable = item.action === "scene" && sceneStatus(state, scenes[item.target]);
     return button(item.label + (locked ? " · доступ закрыт" : ""), "object", item.id, locked || unavailable ? "disabled" : "");
   }).join("");
