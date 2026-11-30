@@ -58,6 +58,15 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await expect(heading(page, "Штаб · вестибюль")).toBeVisible();
   await object(page, "to_l04c");
   await object(page, "to_l05");
+  // The existing prologue exercises the real scripted briefing.
+  const briefing = page.locator('.campaign-scene');
+  for (const person of ["P12", "P02"]) {
+    const actor = briefing.locator('[data-person="' + person + '"].has-actor image');
+    await expect(actor).toHaveCount(1);
+    const href = await actor.getAttribute("href");
+    expect(await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth, img.naturalHeight]; }, href)).toEqual([420,840]);
+  }
+  await page.screenshot({ path: "test-results/hq-briefing-actors.png", animations: "disabled" });
   await scene(page, "S02");
   await object(page, "to_l04c");
   await object(page, "to_l04d");

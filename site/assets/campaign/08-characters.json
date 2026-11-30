@@ -4,6 +4,336 @@
       "path": "assets/campaign/portraits/p01_work_neutral.webp",
       "width": 512,
       "height": 640
+    },
+    "ACT_P01_waist_front": {
+      "path": "assets/campaign/actors/p01/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P01_front": {
+      "path": "assets/campaign/actors/p01/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_relaxed": {
+      "path": "assets/campaign/actors/p01/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_side": {
+      "path": "assets/campaign/actors/p01/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_back": {
+      "path": "assets/campaign/actors/p01/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_back_3q": {
+      "path": "assets/campaign/actors/p01/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_gesture": {
+      "path": "assets/campaign/actors/p01/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P01_waist_back": {
+      "path": "assets/campaign/actors/p01/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P01_waist_lean": {
+      "path": "assets/campaign/actors/p01/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P01_waist_turn": {
+      "path": "assets/campaign/actors/p01/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P01_waist_gesture": {
+      "path": "assets/campaign/actors/p01/waist_gesture.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P02_waist_front": {
+      "path": "assets/campaign/actors/p02/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P02_front": {
+      "path": "assets/campaign/actors/p02/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_relaxed": {
+      "path": "assets/campaign/actors/p02/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_side": {
+      "path": "assets/campaign/actors/p02/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_back": {
+      "path": "assets/campaign/actors/p02/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_back_3q": {
+      "path": "assets/campaign/actors/p02/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_gesture": {
+      "path": "assets/campaign/actors/p02/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P02_waist_back": {
+      "path": "assets/campaign/actors/p02/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P02_waist_lean": {
+      "path": "assets/campaign/actors/p02/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P02_waist_turn": {
+      "path": "assets/campaign/actors/p02/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P02_waist_gesture": {
+      "path": "assets/campaign/actors/p02/waist_gesture.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P12_waist_front": {
+      "path": "assets/campaign/actors/p12/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P12_front": {
+      "path": "assets/campaign/actors/p12/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_relaxed": {
+      "path": "assets/campaign/actors/p12/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_side": {
+      "path": "assets/campaign/actors/p12/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_back": {
+      "path": "assets/campaign/actors/p12/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_back_3q": {
+      "path": "assets/campaign/actors/p12/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_gesture": {
+      "path": "assets/campaign/actors/p12/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P12_waist_back": {
+      "path": "assets/campaign/actors/p12/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P12_waist_lean": {
+      "path": "assets/campaign/actors/p12/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P12_waist_turn": {
+      "path": "assets/campaign/actors/p12/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P12_waist_gesture": {
+      "path": "assets/campaign/actors/p12/waist_gesture.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P13_waist_front": {
+      "path": "assets/campaign/actors/p13/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P13_front": {
+      "path": "assets/campaign/actors/p13/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_relaxed": {
+      "path": "assets/campaign/actors/p13/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_side": {
+      "path": "assets/campaign/actors/p13/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_back": {
+      "path": "assets/campaign/actors/p13/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_back_3q": {
+      "path": "assets/campaign/actors/p13/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_gesture": {
+      "path": "assets/campaign/actors/p13/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P13_waist_back": {
+      "path": "assets/campaign/actors/p13/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P13_waist_lean": {
+      "path": "assets/campaign/actors/p13/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P13_waist_turn": {
+      "path": "assets/campaign/actors/p13/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P13_waist_gesture": {
+      "path": "assets/campaign/actors/p13/waist_gesture.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P14_waist_front": {
+      "path": "assets/campaign/actors/p14/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P14_front": {
+      "path": "assets/campaign/actors/p14/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_relaxed": {
+      "path": "assets/campaign/actors/p14/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_side": {
+      "path": "assets/campaign/actors/p14/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_back": {
+      "path": "assets/campaign/actors/p14/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_back_3q": {
+      "path": "assets/campaign/actors/p14/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_gesture": {
+      "path": "assets/campaign/actors/p14/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P14_waist_back": {
+      "path": "assets/campaign/actors/p14/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P14_waist_lean": {
+      "path": "assets/campaign/actors/p14/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P14_waist_turn": {
+      "path": "assets/campaign/actors/p14/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P14_waist_gesture": {
+      "path": "assets/campaign/actors/p14/waist_gesture.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P15_waist_front": {
+      "path": "assets/campaign/actors/p15/waist_front.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P15_front": {
+      "path": "assets/campaign/actors/p15/front.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_relaxed": {
+      "path": "assets/campaign/actors/p15/relaxed.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_side": {
+      "path": "assets/campaign/actors/p15/side.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_back": {
+      "path": "assets/campaign/actors/p15/back.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_back_3q": {
+      "path": "assets/campaign/actors/p15/back_3q.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_gesture": {
+      "path": "assets/campaign/actors/p15/gesture.webp",
+      "width": 420,
+      "height": 840
+    },
+    "ACT_P15_waist_back": {
+      "path": "assets/campaign/actors/p15/waist_back.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P15_waist_lean": {
+      "path": "assets/campaign/actors/p15/waist_lean.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P15_waist_turn": {
+      "path": "assets/campaign/actors/p15/waist_turn.webp",
+      "width": 360,
+      "height": 480
+    },
+    "ACT_P15_waist_gesture": {
+      "path": "assets/campaign/actors/p15/waist_gesture.webp",
+      "width": 360,
+      "height": 480
     }
   }
 }

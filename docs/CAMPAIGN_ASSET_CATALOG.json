@@ -3871,6 +3871,468 @@
       "width": 1280,
       "height": 768,
       "description": "Автомобиль Алекса · Сзади. RGBA, опорная точка 640/700. Без окружения."
+    },
+    "ACT_P01_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P01_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P01_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P01_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P01_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P01_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p01/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P02_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P02_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P02_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P02_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P02_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P02_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P12_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P12_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P12_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P12_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P12_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P12_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P13_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P13_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P13_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P13_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P13_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P13_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P14_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P14_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P14_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P14_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P14_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P14_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P15_waist_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/waist_front.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_front. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P15_front": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/front.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт front. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_relaxed": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/relaxed.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт relaxed. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_side": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/side.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт side. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/back.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_back_3q": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/back_3q.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт back_3q. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/gesture.webp",
+      "width": 420,
+      "height": 840,
+      "description": "Универсальный спрайт gesture. RGBA; нижняя привязка к центру стоп."
+    },
+    "ACT_P15_waist_back": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/waist_back.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_back. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P15_waist_lean": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/waist_lean.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_lean. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P15_waist_turn": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/waist_turn.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_turn. RGBA; нижняя привязка к краю стола."
+    },
+    "ACT_P15_waist_gesture": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/waist_gesture.webp",
+      "width": 360,
+      "height": 480,
+      "description": "Универсальный спрайт waist_gesture. RGBA; нижняя привязка к краю стола."
     }
   }
 }

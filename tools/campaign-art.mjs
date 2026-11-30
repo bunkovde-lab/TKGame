@@ -73,6 +73,16 @@ for (const room of Object.values(rooms)) {
   }
 }
 
+// Shared character poses independent of location cameras.
+for (const person of ["P01","P02","P12","P13","P14","P15"]) {
+  for (const pose of ["front","relaxed","side","back","back_3q","gesture","waist_front","waist_back","waist_lean","waist_turn","waist_gesture"]) {
+    const waist = pose.startsWith("waist_");
+    entry("08-characters", "ACT_" + person + "_" + pose,
+      "actors/" + person.toLowerCase() + "/" + pose + ".webp", waist ? 360 : 420, waist ? 480 : 840,
+      "Универсальный спрайт " + pose + ". RGBA; " + (waist ? "нижняя привязка к краю стола" : "нижняя привязка к центру стоп") + ".");
+  }
+}
+
 for (const [room, cast] of Object.entries(actorAssignments)) {
   for (const person of cast) {
     entry("08-characters", "ACT_" + person + "_" + room + "_neutral",
