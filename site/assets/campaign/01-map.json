@@ -1,0 +1,9 @@
+{
+  "assets": {
+    "BG_MAP_city": {
+      "path": "assets/campaign/map/city.webp",
+      "width": 1800,
+      "height": 1100
+    }
+  }
+}

@@ -1,1 +1,5 @@
-{ "packs": [] }
+{
+  "packs": [
+    "01-map.json"
+  ]
+}
