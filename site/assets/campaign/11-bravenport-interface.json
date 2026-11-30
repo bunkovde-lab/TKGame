@@ -1,0 +1,39 @@
+{
+  "assets": {
+    "UI_handset_frame": {
+      "path": "assets/campaign/interface/handset/frame.webp",
+      "width": 880,
+      "height": 1600
+    },
+    "BG_handset_wallpaper": {
+      "path": "assets/campaign/interface/handset/wallpaper.webp",
+      "width": 784,
+      "height": 1512
+    },
+    "UI_handset_app_messages": {
+      "path": "assets/campaign/interface/handset/messages.webp",
+      "width": 192,
+      "height": 192
+    },
+    "UI_handset_app_contacts": {
+      "path": "assets/campaign/interface/handset/contacts.webp",
+      "width": 192,
+      "height": 192
+    },
+    "UI_handset_app_requests": {
+      "path": "assets/campaign/interface/handset/requests.webp",
+      "width": 192,
+      "height": 192
+    },
+    "UI_handset_app_calls": {
+      "path": "assets/campaign/interface/handset/calls.webp",
+      "width": 192,
+      "height": 192
+    },
+    "UI_handset_app_map": {
+      "path": "assets/campaign/interface/handset/map.webp",
+      "width": 192,
+      "height": 192
+    }
+  }
+}
