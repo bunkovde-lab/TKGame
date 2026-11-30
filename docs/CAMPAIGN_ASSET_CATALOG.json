@@ -55,6 +55,29 @@
         }
       }
     },
+    "L01d": {
+      "cameraId": "L01d.cam1",
+      "label": "Дом Алекса · гостиная",
+      "actorSlots": {
+        "P27": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L01e": {
+      "cameraId": "L01e.cam1",
+      "label": "Дом Алекса · рабочая зона",
+      "actorSlots": {}
+    },
+    "L01f": {
+      "cameraId": "L01f.cam1",
+      "label": "Дом Алекса · ванная",
+      "actorSlots": {}
+    },
     "L02": {
       "cameraId": "L02.cam1",
       "label": "Квартира Виктории",
@@ -698,51 +721,37 @@
     "OBJ_L01b_to_l01a": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01b/props/to_l01a.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Прихожая. RGBA, x/y/w/h 58/85/273/205, z 20."
+      "width": 460,
+      "height": 1152,
+      "description": "Прихожая. RGBA, x/y/w/h 78/176/230/576, z 20."
     },
-    "OBJ_L01b_to_l01c": {
+    "OBJ_L01b_to_l01d": {
       "pack": "02-home-transport",
-      "path": "assets/campaign/scenes/l01b/props/to_l01c.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Спальня. RGBA, x/y/w/h 423/85/273/205, z 20."
+      "path": "assets/campaign/scenes/l01b/props/to_l01d.webp",
+      "width": 528,
+      "height": 360,
+      "description": "Гостиная. RGBA, x/y/w/h 1576/733/264/180, z 20."
     },
     "OBJ_L01b_meal": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01b/props/meal.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Позавтракать. RGBA, x/y/w/h 80/430/256/145, z 30."
+      "width": 486,
+      "height": 240,
+      "description": "Позавтракать. RGBA, x/y/w/h 590/520/243/120, z 30."
     },
     "OBJ_L01b_coffee": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01b/props/coffee.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Сварить кофе. RGBA, x/y/w/h 358/430/256/145, z 30."
+      "width": 460,
+      "height": 350,
+      "description": "Сварить кофе. RGBA, x/y/w/h 1162/405/230/175, z 30."
     },
     "OBJ_L01b_photo": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01b/props/photo.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Ящик с фотографией. RGBA, x/y/w/h 636/430/256/145, z 30."
-    },
-    "OBJ_L01b_news": {
-      "pack": "02-home-transport",
-      "path": "assets/campaign/scenes/l01b/props/news.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Новости города. RGBA, x/y/w/h 80/620/256/145, z 30."
-    },
-    "OBJ_L01b_bill": {
-      "pack": "02-home-transport",
-      "path": "assets/campaign/scenes/l01b/props/bill.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Оплатить счёт. RGBA, x/y/w/h 358/620/256/145, z 30."
+      "width": 360,
+      "height": 310,
+      "description": "Ящик с фотографией. RGBA, x/y/w/h 884/670/180/155, z 30."
     },
     "BG_L01c_day": {
       "pack": "02-home-transport",
@@ -768,30 +777,177 @@
     "OBJ_L01c_to_l01a": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01c/props/to_l01a.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Прихожая. RGBA, x/y/w/h 58/85/273/205, z 20."
+      "width": 470,
+      "height": 1240,
+      "description": "Прихожая. RGBA, x/y/w/h 1668/158/235/620, z 20."
     },
-    "OBJ_L01c_to_l01b": {
+    "OBJ_L01c_to_l01f": {
       "pack": "02-home-transport",
-      "path": "assets/campaign/scenes/l01c/props/to_l01b.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Кухня. RGBA, x/y/w/h 423/85/273/205, z 20."
+      "path": "assets/campaign/scenes/l01c/props/to_l01f.webp",
+      "width": 284,
+      "height": 420,
+      "description": "Ванная. RGBA, x/y/w/h 1465/343/142/210, z 20."
     },
     "OBJ_L01c_sleep": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01c/props/sleep.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Спать 8 часов. RGBA, x/y/w/h 80/430/256/145, z 30."
+      "width": 1520,
+      "height": 720,
+      "description": "Спать 8 часов. RGBA, x/y/w/h 310/518/760/360, z 30."
     },
     "OBJ_L01c_shower": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01c/props/shower.webp",
-      "width": 512,
+      "width": 320,
+      "height": 320,
+      "description": "Принять душ. RGBA, x/y/w/h 1210/568/160/160, z 30."
+    },
+    "BG_L01d_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · гостиная. Камера L01d.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01d_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · гостиная. Камера L01d.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L01d_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01d.cam1."
+    },
+    "OBJ_L01d_to_l01b": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/props/to_l01b.webp",
+      "width": 650,
+      "height": 520,
+      "description": "Кухня. RGBA, x/y/w/h 35/365/325/260, z 20."
+    },
+    "OBJ_L01d_to_l01e": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/props/to_l01e.webp",
+      "width": 620,
+      "height": 540,
+      "description": "Рабочая зона. RGBA, x/y/w/h 1357/344/310/270, z 20."
+    },
+    "OBJ_L01d_rest": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/props/rest.webp",
+      "width": 744,
+      "height": 520,
+      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 435/525/372/260, z 30."
+    },
+    "OBJ_L01d_phone": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01d/props/phone.webp",
+      "width": 256,
+      "height": 190,
+      "description": "Телефон. RGBA, x/y/w/h 1030/728/128/95, z 30."
+    },
+    "BG_L01e_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · рабочая зона. Камера L01e.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01e_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · рабочая зона. Камера L01e.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L01e_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01e.cam1."
+    },
+    "OBJ_L01e_to_l01d": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/to_l01d.webp",
+      "width": 420,
+      "height": 830,
+      "description": "Гостиная. RGBA, x/y/w/h 45/333/210/415, z 20."
+    },
+    "OBJ_L01e_board": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/board.webp",
+      "width": 560,
+      "height": 520,
+      "description": "Доска расследования. RGBA, x/y/w/h 1325/137/280/260, z 30."
+    },
+    "OBJ_L01e_files": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/files.webp",
+      "width": 608,
+      "height": 368,
+      "description": "Материалы дела. RGBA, x/y/w/h 959/365/304/184, z 30."
+    },
+    "OBJ_L01e_journal": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/journal.webp",
+      "width": 516,
       "height": 290,
-      "description": "Принять душ. RGBA, x/y/w/h 358/430/256/145, z 30."
+      "description": "Журнал. RGBA, x/y/w/h 1235/569/258/145, z 30."
+    },
+    "OBJ_L01e_news": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/news.webp",
+      "width": 412,
+      "height": 284,
+      "description": "Новости города. RGBA, x/y/w/h 652/725/206/142, z 30."
+    },
+    "OBJ_L01e_bill": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01e/props/bill.webp",
+      "width": 396,
+      "height": 276,
+      "description": "Оплатить счёт. RGBA, x/y/w/h 1607/604/198/138, z 30."
+    },
+    "BG_L01f_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01f/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · ванная. Камера L01f.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01f_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01f/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · ванная. Камера L01f.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L01f_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01f/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01f.cam1."
+    },
+    "OBJ_L01f_to_l01c": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01f/props/to_l01c.webp",
+      "width": 410,
+      "height": 1402,
+      "description": "Спальня. RGBA, x/y/w/h 0/140/205/701, z 20."
+    },
+    "OBJ_L01f_shower": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01f/props/shower.webp",
+      "width": 1070,
+      "height": 1148,
+      "description": "Принять душ. RGBA, x/y/w/h 1000/254/535/574, z 30."
     },
     "BG_L02_day": {
       "pack": "02-home-transport",
@@ -2493,6 +2649,13 @@
       "width": 290,
       "height": 840,
       "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01c.cam1."
+    },
+    "ACT_P27_L01d_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p27/l01d_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01d.cam1."
     },
     "ACT_P27_L22_neutral": {
       "pack": "08-characters",

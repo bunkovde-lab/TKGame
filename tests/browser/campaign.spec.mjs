@@ -2,13 +2,17 @@ import { test, expect } from "@playwright/test";
 
 const at = (page, action, id) => page.locator(`[data-action="${action}"][data-id="${id}"]`);
 const main = page => page.locator("main");
-const object = (page, id) => main(page).locator(`aside button[data-action="object"][data-id="${id}"]`).click();
+const dock = page => page.locator("#room-strip");
+const object = (page, id) => main(page).locator(`.scene [data-action="object"][data-id="${id}"] .hotspot`).click();
+const options = page => button(page, "Действия в локации").click();
+const settings = page => button(page, "Настройки").click();
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 const heading = (page, name) => main(page).getByRole("heading", { name, exact: true });
 const nav = (page, name) => page.locator("#nav").getByRole("button", { name, exact: true }).click();
 
 async function scene(page, id, choice = 0) {
-  await main(page).locator(`aside button[data-id="${id}"][data-action^="dialogue"]`).click();
+  await options(page);
+  await page.locator("#modal").locator(`button[data-id="${id}"][data-action^="dialogue"]`).click();
   await page.locator("#modal").locator(`button[data-id="${id}:${choice}"]`).click();
   await button(page, "Продолжить").click();
 }
@@ -17,16 +21,17 @@ async function fromCar(page, id) {
   await nav(page, "Карта города");
   await main(page).locator(`.results [data-id="${id}"]`).click();
   await button(page, "Поехать").click();
-  await object(page, "exit");
-  await button(page, "Войти").click();
+  await dock(page).getByRole("button", { name: "Выйти из машины" }).click();
+  await main(page).getByRole("button", { name: "Войти", exact: true }).click();
 }
 
 test("prologue, city route, physical scene, interview and medical save", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
-  await expect(page.locator(".map")).toBeVisible();
-  await expect(page.getByText("День 1", { exact: false }).first()).toBeVisible();
+  await expect(heading(page, "Дом Алекса · прихожая")).toBeVisible();
+  await expect(page.locator("#clock")).toHaveAttribute("aria-label", "День 1, 07:20");
+  await nav(page, "Карта города");
   await expect(main(page).getByText("Муниципальная территория", { exact: true })).toHaveCount(0);
   await button(page, "Виктория Рид · Ответить").click();
   const handset = page.locator("#handset");
@@ -45,10 +50,9 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await handset.getByRole("button", { name: "Завершить звонок" }).click();
   await expect(handset.getByText("Входящий · принят")).toBeVisible();
   await page.locator("#handset").getByRole("button", { name: "Убрать телефон" }).click();
-  await nav(page, "Локация");
-  await object(page, "to_l01a");
-  await object(page, "exit");
-  await button(page, "Сесть в автомобиль").click();
+  await nav(page, "Квартира");
+  await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
+  await main(page).getByRole("button", { name: "Сесть в автомобиль" }).click();
   await fromCar(page, "b0");
   await expect(heading(page, "Штаб · вестибюль")).toBeVisible();
   await object(page, "to_l04c");
@@ -62,12 +66,14 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await object(page, "bag");
   await at(page, "choose", "S05:0").click();
   await button(page, "Продолжить").click();
-  await object(page, "exit");
-  await button(page, "Сесть в автомобиль").click();
+  await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
+  await main(page).getByRole("button", { name: "Сесть в автомобиль" }).click();
   await fromCar(page, "b6");
   await scene(page, "S06");
+  await settings(page);
   await button(page, "Сохранить").click();
   await page.reload();
+  await settings(page);
   await button(page, "Загрузить").click();
   await button(page, "Экспертизы").click();
   await expect(main(page).getByText("Окончательное заключение по Лене")).toBeVisible();
@@ -88,6 +94,7 @@ test("responsive map, route controls and dialog keyboard access", async ({ page 
     await page.setViewportSize({ width, height });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+  await nav(page, "Карта города");
   await page.getByRole("textbox", { name: "Поиск адреса" }).fill("Бюро");
   await button(page, "Найти").click();
   await expect(page.locator(".destination").getByRole("heading", { name: "Бюро экспертиз" })).toBeVisible();
@@ -107,6 +114,7 @@ test("responsive map, route controls and dialog keyboard access", async ({ page 
 test("phone preserves the current map and stores read messages and calls", async ({ page }) => {
   const handset = page.locator("#handset");
   await page.goto("/");
+  await nav(page, "Карта города");
   await page.getByRole("textbox", { name: "Поиск адреса" }).fill("Бюро");
   await button(page, "Найти").click();
   await button(page, "Приблизить").click();
@@ -131,8 +139,10 @@ test("phone preserves the current map and stores read messages and calls", async
   await expect(handset).not.toBeVisible();
   await expect(page.locator(".map")).toHaveAttribute("viewBox", mapWindow);
   await expect(page.locator(".destination").getByRole("heading", { name: "Бюро экспертиз" })).toBeVisible();
+  await settings(page);
   await button(page, "Сохранить").click();
   await page.reload();
+  await settings(page);
   await button(page, "Загрузить").click();
   await phone.click();
   await handset.getByRole("button", { name: "Вызовы" }).click();
@@ -148,6 +158,7 @@ test("phone preserves the current map and stores read messages and calls", async
 test("map scales from its viewport and supports pointer and keyboard movement", async ({ page }) => {
   await page.setViewportSize({ width: 1536, height: 864 });
   await page.goto("/");
+  await nav(page, "Карта города");
   const map = page.locator(".map");
   const viewport = await map.boundingBox();
   const initial = (await map.getAttribute("viewBox")).split(" ").map(Number);
@@ -179,6 +190,7 @@ test("interface art hooks render published layers and retain controls on a missi
   await page.route("**/assets/campaign/**/*.webp", route => route.request().url().endsWith("calls.webp") ?
     route.fulfill({ status: 404 }) : route.fulfill({ contentType: "image/svg+xml", body: svg }));
   await page.goto("/");
+  await nav(page, "Карта города");
   await expect(page.locator(".atlas-base image")).toHaveAttribute("href", "assets/campaign/map/city.webp");
   await button(page, "Телефон").click();
   await expect(page.locator(".handset-frame")).toBeVisible();
@@ -209,8 +221,7 @@ test("ending the introductory call early leaves it available without advancing t
 test("illustrated foyer: published art, calibrated interaction and capture", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/");
-  await nav(page, "Локация");
-  await object(page, "to_l01a");
+  await expect(heading(page, "Дом Алекса · прихожая")).toBeVisible();
   const camera = page.locator(".campaign-scene");
   await expect(camera).toHaveClass(/scene-art-ready/);
   await expect(camera.locator('image[href$="/l01a/bg_day.webp"]')).toHaveCount(1);
@@ -228,4 +239,29 @@ test("illustrated foyer: published art, calibrated interaction and capture", asy
   await page.screenshot({ path: testInfo.outputPath("foyer-1280x800.png"), animations: "disabled" });
   await camera.locator('[data-id="to_l01b"]').click();
   await expect(heading(page, "Дом Алекса · кухня")).toBeVisible();
+});
+
+test("apartment cards move the player and keep the call and save connected to the room", async ({ page }) => {
+  await page.goto("/");
+  await expect(dock(page).getByRole("button", { name: "Прихожая" })).toHaveAttribute("aria-current", "location");
+  await dock(page).getByRole("button", { name: "Гостиная" }).click();
+  await expect(heading(page, "Дом Алекса · гостиная")).toBeVisible();
+  await expect(main(page).locator('.scene-art-ready image[href$="/l01d/bg_night.webp"]')).toHaveCount(1);
+  await expect(main(page).locator('[data-id="phone"]')).toBeVisible();
+  await object(page, "phone");
+  await expect(page.locator("#handset")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await dock(page).getByRole("button", { name: "Ванная" }).click();
+  await expect(heading(page, "Дом Алекса · ванная")).toBeVisible();
+  await expect(main(page).locator('.scene-art-ready image[href$="/l01f/bg_night.webp"]')).toHaveCount(1);
+  await object(page, "shower");
+  await expect(page.locator("#notice")).toContainText("Душ помог");
+  await settings(page);
+  await button(page, "Сохранить").click();
+  await page.reload();
+  await settings(page);
+  await button(page, "Загрузить").click();
+  await expect(heading(page, "Дом Алекса · ванная")).toBeVisible();
+  await dock(page).getByRole("button", { name: "Выход" }).click();
+  await expect(main(page).getByRole("button", { name: "Сесть в автомобиль" })).toBeVisible();
 });

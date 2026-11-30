@@ -24,6 +24,31 @@
       "path": "assets/campaign/scenes/l01a/preview.webp",
       "width": 768,
       "height": 432
+    },
+    "BG_L01d_night": {
+      "path": "assets/campaign/scenes/l01d/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L01b_night": {
+      "path": "assets/campaign/scenes/l01b/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L01c_night": {
+      "path": "assets/campaign/scenes/l01c/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L01e_night": {
+      "path": "assets/campaign/scenes/l01e/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L01f_night": {
+      "path": "assets/campaign/scenes/l01f/bg_night.webp",
+      "width": 1920,
+      "height": 1080
     }
   }
 }

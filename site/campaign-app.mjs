@@ -11,11 +11,11 @@ import { cityMap } from "./campaign-map.mjs";
 import { cityDistance } from "./campaign-atlas.mjs";
 import { handsetView, liveCall, pendingCall, unreadCount } from "./campaign-phone.mjs";
 import { sceneArt } from "./campaign-scene.mjs";
+import { caseTracker, locationDock } from "./campaign-location.mjs";
 
 const $ = id => document.getElementById(id);
 const storageKey = "tk-campaign-01-v1";
-const viewIcons = { map: "map", scene: "door", case: "folder", team: "users", contacts: "call",
-  archive: "archive", phone: "phone", board: "board", evidence: "evidence", lab: "clinic", journal: "book" };
+const viewIcons = { map: "pin", scene: "home", case: "brief", team: "users", board: "analysis", lab: "forensics", journal: "log" };
 const relationLabels = { supports: "Поддерживает", contradicts: "Противоречит", context: "Общий контекст" };
 const statusLabels = { registered: "Зарегистрировано", reviewed: "Изучено", restricted: "Личный материал", inadmissible: "Исключено" };
 const choiceLabels = { lena: "Насильственная смерть и проверяемые контакты", iris: "Исключить Ноа по убийству, продолжить проверку", nora: "Назначить пересмотр обстоятельств" };
@@ -37,7 +37,7 @@ ambiance.volume = .23;
 const modal = $("modal");
 const handset = $("handset");
 let state = initial();
-let view = "map";
+let view = "scene";
 let selected = "home";
 let query = "";
 let zoom = 1;
@@ -45,6 +45,8 @@ let center = null;
 let showRoute = true;
 let phonePages = [{ app: "home" }];
 let callTicker = null;
+let clockTicker = null;
+let noticeTicker = null;
 let mapRatio = 1.33;
 let currentModule = null;
 let drag = null;
@@ -52,7 +54,10 @@ let dragged = false;
 const filters = new Set(["home", "social", "public", "marks"]);
 
 function setNotice(message) {
-  if (message) $("notice").textContent = message;
+  if (!message) return;
+  $("notice").textContent = message;
+  clearTimeout(noticeTicker);
+  noticeTicker = setTimeout(() => { $("notice").textContent = ""; }, 4200);
 }
 
 function update(action, renderNow = true) {
@@ -65,7 +70,7 @@ function update(action, renderNow = true) {
     if (result.next?.startsWith("M")) {
       currentModule = result.next;
       view = "lab";
-    } else if (result.next && !result.next.startsWith("S")) view = result.next;
+    } else if (result.next && !result.next.startsWith("S") && !["phone", "contacts"].includes(result.next)) view = result.next;
     if (renderNow) render();
     return result;
   } catch (error) {
@@ -180,37 +185,50 @@ function specialAt(room) {
   return "";
 }
 
+function scenesAt(room) {
+  return Object.values(scenes).filter(scene => scene.id !== "S01" &&
+    [scene.where].flat().includes(room.id) && sceneListed(state, scene));
+}
+
+function locationActions(room, listed) {
+  const meetingButtons = listed.map(scene => {
+    const status = sceneStatus(state, scene);
+    if (!status) return button(scene.label, "dialogue", scene.id, 'class="investigate"');
+    if (status === "Доступен запрос через дежурного") return button(scene.label + " · через дежурного", "dialogue-remote", scene.id);
+    return button(scene.label + " · вне смены", "dialogue", scene.id, "disabled");
+  }).join("");
+  const objects = room.objects.map(item => {
+    const access = item.action === "door" && rooms[item.target].access;
+    const locked = access && !meets(state, [access]);
+    const unavailable = item.action === "scene" && sceneStatus(state, scenes[item.target]);
+    return button(item.label + (locked ? " · доступ закрыт" : ""), "object", item.id, locked || unavailable ? "disabled" : "");
+  }).join("");
+  return `<div class="stack location-action-menu">
+    ${room.id === "L03" ? link("Навигатор", "map") : ""}
+    ${specialAt(room)}${meetingButtons}${objects}</div>`;
+}
+
 function sceneView() {
   const place = places[state.place];
   const room = rooms[roomId(state)];
-  if (!room) return `<h1>${esc(place.name)}</h1><section class="panel stack street">
-    <p>Улица · ${esc(venueLabel(place))}</p>
-    ${button(openPlace(state, place) ? "Войти" : "Вход закрыт", "enter", "", openPlace(state, place) ? 'class="primary"' : "disabled")}
-    ${state.car.place === state.place ? button("Сесть в автомобиль", "car") : ""}
-    ${link("На карту", "map")}</section>`;
-  const listed = Object.values(scenes).filter(scene => scene.id !== "S01" &&
-    [scene.where].flat().includes(room.id) && sceneListed(state, scene));
-  const available = listed.filter(scene => !sceneStatus(state, scene));
+  if (!room) return `<div class="location-stage street-stage">
+    <div class="street-atlas" aria-hidden="true">${image("BG_MAP_city")}</div>
+    <div class="street-actions">
+      <h1>${esc(place.name)}</h1><p>Улица · ${esc(venueLabel(place))}</p>
+      ${button(openPlace(state, place) ? "Войти" : "Вход закрыт", "enter", "", openPlace(state, place) ? 'class="primary"' : "disabled")}
+      ${state.car.place === state.place ? button("Сесть в автомобиль", "car") : ""}
+      ${link("На карту", "map")}
+    </div>${caseTracker(state)}</div>`;
+  const listed = scenesAt(room);
+  const available = listed.filter(scene => scene.id !== "S31" && !sceneStatus(state, scene));
   const cast = [...new Map(available.flatMap(scene => scene.cast.slice(0, 2).map(person =>
     [person, { person, scene: scene.id }]))).values()];
-  return `<h1>${esc(room.label)}</h1><div class="layout scene-layout">
-    <section class="panel scene-panel">${sceneArt(room, cast, state)}</section>
-    <aside class="panel stack scene-actions">
-      ${room.id === "L03" ? link("Навигатор", "map") : ""}
-      ${specialAt(room)}
-      ${listed.map(scene => {
-        const status = sceneStatus(state, scene);
-        if (!status) return button(scene.label, "dialogue", scene.id, 'class="investigate"');
-        if (status === "Доступен запрос через дежурного") return button(scene.label + " · через дежурного", "dialogue-remote", scene.id);
-        return button(scene.label + " · вне смены", "dialogue", scene.id, "disabled");
-      }).join("")}
-      <h2>В помещении</h2>
-      ${room.objects.map(item => {
-        const locked = item.action === "door" && rooms[item.target].access && !meets(state, [rooms[item.target].access]);
-        const unavailable = item.action === "scene" && sceneStatus(state, scenes[item.target]);
-        return button(item.label + (locked ? " · доступ закрыт" : ""), "object", item.id, locked || unavailable ? "disabled" : "");
-      }).join("")}
-    </aside></div>`;
+  return `<div class="location-stage" data-room="${room.id}">
+    ${sceneArt(room, cast, state)}
+    <h1 class="location-name">${esc(room.label)}</h1>
+    ${caseTracker(state)}
+    ${specialAt(room) ? `<div class="scene-tools">${specialAt(room)}</div>` : ""}
+  </div>`;
 }
 
 function questView() {
@@ -410,7 +428,7 @@ function playSignal(key) {
 }
 
 function renderPhoneBadge() {
-  const badge = document.querySelector('.quick [data-view="phone"]');
+  const badge = document.querySelector('.phone-control');
   const unread = unreadCount(state);
   badge.dataset.unread = unread ? String(Math.min(unread, 99)) : "";
   if (unread) badge.setAttribute("aria-describedby", "phone-unread-label");
@@ -418,38 +436,63 @@ function renderPhoneBadge() {
   $("phone-unread-label").textContent = unread ? "Непрочитанных сообщений: " + unread : "";
 }
 
+const calendar = new Intl.DateTimeFormat("ru", {
+  weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
+});
+
 function render() {
   updateAmbiance();
-  $("clock").innerHTML = gameIcon("clock") + `<span>День ${day(state)} <strong>${time(state)}</strong></span>`;
-  $("fatigue").textContent = Math.round(state.fatigue) + "%";
-  $("fatiguebar").value = state.fatigue;
+  const when = new Date(Date.UTC(2026, 10, 8 + day(state)));
+  $("clock").innerHTML = icon("clock") + `<span>${esc(calendar.format(when))}</span><strong>${time(state)}</strong>`;
+  $("clock").setAttribute("aria-label", "День " + day(state) + ", " + time(state));
+  $("player-place").textContent = "Оперативник · " + places[state.place].district;
+  $("player-face").innerHTML = portrait("P01");
+  const energy = 100 - Math.round(state.fatigue);
+  $("fatigue").textContent = energy + "%";
+  $("fatiguebar").value = energy;
   $("fatiguebar").classList.toggle("high", state.fatigue >= 70);
-  $("fatiguebar").title = state.fatigue >= 70 ? "Высокая усталость. Можно отдохнуть дома или в штабе." : "";
   $("stress").textContent = Math.round(state.stress) + "%";
   $("stressbar").value = state.stress;
-  $("budget").textContent = "$ " + state.money.toLocaleString("ru");
-  $("crewcount").textContent = "(" + state.team.length + ")";
-  $("crewstrip").innerHTML = state.team.map(id => `<button class="crew-card" data-view="team">${portrait(id)}
-    <span><strong>${esc(named(id))}</strong><small>${esc(people[id].role)}</small></span></button>`).join("");
-  const notice = $("notice-link");
-  notice.hidden = !pendingCall(state);
+  $("scene-tab-name").textContent = state.place === "home" && !state.car.inside ? "Квартира" : "Локация";
+  $("notice-link").hidden = !pendingCall(state);
   renderPhoneBadge();
   const screen = $("screen");
   screen.classList.toggle("map-screen", view === "map");
+  screen.classList.toggle("location-screen", view === "scene");
   screen.dataset.screen = view;
   const previousScroll = screen.dataset.rendered === view ? screen.scrollTop : 0;
-  screen.innerHTML = view === "map" ? mapView() :
+  screen.innerHTML = view === "map" ? mapView() : view === "scene" ? sceneView() :
     `<div class="game-screen"><span class="menu-art" aria-hidden="true">${image("BG_menu_" + menuArt[view])}</span>${views[view]()}</div>`;
   screen.dataset.rendered = view;
   screen.scrollTop = previousScroll;
+  const strip = $("room-strip");
+  const scroll = strip.scrollLeft;
+  strip.innerHTML = locationDock(state, view);
+  strip.scrollLeft = scroll;
+  const activeTile = strip.querySelector('[aria-current="location"]');
+  if (activeTile && (activeTile.offsetLeft < strip.scrollLeft || activeTile.offsetLeft + activeTile.offsetWidth > strip.scrollLeft + strip.clientWidth)) {
+    strip.scrollLeft = activeTile.offsetLeft - (strip.clientWidth - activeTile.offsetWidth) / 2;
+  }
   syncMap();
   if (handset.open) renderHandset();
-  for (const item of document.querySelectorAll("[data-view]")) {
+  for (const item of document.querySelectorAll("#nav [data-view]")) {
     item.setAttribute("aria-current", String(item.dataset.view === view));
   }
 }
 
+function setClockRunning(on) {
+  clearInterval(clockTicker);
+  clockTicker = null;
+  if (on) clockTicker = setInterval(() => {
+    if (view !== "scene" || document.hidden || modal.open || handset.open) return;
+    update({ type: "wait", minutes: 15 });
+  }, 15000);
+  document.querySelector('[data-action="time-play"]').setAttribute("aria-pressed", String(on));
+  document.querySelector('[data-action="time-pause"]').setAttribute("aria-pressed", String(!on));
+}
+
 function openModal(title, content, eyebrow = "") {
+  delete modal.dataset.locationActions;
   modal.innerHTML = `<span class="dialog-art" aria-hidden="true">${image("UI_sheet_header")}</span><div class="dialog-head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
     <h2 id="modal-title">${esc(title)}</h2></div>${button("Закрыть", "close")}</div>
     <div class="dialog-content">${content}<p id="modal-error" role="status"></p></div>`;
@@ -489,6 +532,7 @@ function readEvidence(id) {
 }
 
 function setView(id) {
+  if (modal.open) modal.close();
   if (id === "phone" || id === "contacts") return openHandset({ app: id === "phone" ? "home" : "contacts" }, true);
   if (!views[id]) return;
   view = id;
@@ -509,11 +553,22 @@ function selectPlace(id, clear = false) {
 
 document.addEventListener("click", event => {
   const item = event.target.closest("[data-action], [data-view]");
-  if (!item || dragged && item.closest(".map")) return;
+  if (!item || item.getAttribute("aria-disabled") === "true" || dragged && item.closest(".map")) return;
+  if (item.closest(".location-action-menu") && modal.dataset.locationActions) modal.close();
   if (item.dataset.view) return setView(item.dataset.view);
   const { action, id } = item.dataset;
   switch (action) {
     case "view": return setView(id);
+    case "location-options": {
+      if (view !== "scene") return setView("scene");
+      const room = rooms[roomId(state)];
+      if (!room) return selectPlace(state.place, true);
+      openModal(room.label, locationActions(room, scenesAt(room)));
+      modal.dataset.locationActions = "true";
+      return;
+    }
+    case "time-pause": return setClockRunning(false);
+    case "time-play": return setClockRunning(true);
     case "select": return selectPlace(id);
     case "show-place": return selectPlace(id, true);
     case "locate": center = places[state.place].address; return selectPlace(state.place, true);
@@ -582,6 +637,7 @@ document.addEventListener("click", event => {
     case "object": {
       const result = update({ type: "object", id });
       if (result?.next?.startsWith("S")) showDialogue(result.next);
+      if (["phone", "contacts"].includes(result?.next)) setView(result.next);
       return;
     }
     case "dialogue": return showDialogue(id);
@@ -608,8 +664,11 @@ document.addEventListener("click", event => {
       if (update({ type: "wait", minutes: Number(id) })) modal.close();
       return;
     case "settings":
-      return openModal("Настройки", `<div class="stack">${button(state.settings.gentle ? "Щадящая графика · включена" : "Щадящая графика · выключена",
-        "gentle", "", `aria-pressed="${state.settings.gentle}"`)}${button(state.settings.audio ? "Звук · включён" : "Звук · выключен", "audio", "", `aria-pressed="${Boolean(state.settings.audio)}"`)}${button("Начать новую игру", "new-confirm")}</div>`);
+      return openModal("Настройки", `<p class="settings-budget">Наличные · $ ${state.money.toLocaleString("ru")}</p>
+        <div class="stack">${button("Сохранить", "save")}${button("Загрузить", "load")}
+        ${button(state.settings.gentle ? "Щадящая графика · включена" : "Щадящая графика · выключена", "gentle", "", `aria-pressed="${state.settings.gentle}"`)}
+        ${button(state.settings.audio ? "Звук · включён" : "Звук · выключен", "audio", "", `aria-pressed="${Boolean(state.settings.audio)}"`)}
+        ${link("Улики", "evidence")}${link("Архив", "archive")}${button("Начать новую игру", "new-confirm")}</div>`);
     case "audio":
     case "gentle":
       update({ type: action });
@@ -629,18 +688,20 @@ document.addEventListener("click", event => {
     case "new":
       modal.close();
       state = initial();
-      view = "map"; selected = "home"; center = null; query = ""; zoom = 1; currentModule = null;
+      setClockRunning(false);
+      view = "scene"; selected = "home"; center = null; query = ""; zoom = 1; currentModule = null;
       phonePages = [{ app: "home" }];
       if (handset.open) handset.close();
       setNotice("Новый день. Виктория ждёт ответа.");
       return render();
     case "save":
-      try { localStorage.setItem(storageKey, JSON.stringify(state)); setNotice("Игра сохранена."); }
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); if (modal.open) modal.close(); setNotice("Игра сохранена."); }
       catch (error) { setNotice("Сохранить игру не удалось: " + error.message); }
       return;
     case "load":
       try {
         state = restore(localStorage.getItem(storageKey));
+        setClockRunning(false);
         selected = state.place; center = null; query = ""; currentModule = null;
         setNotice("Игра загружена.");
         setView("scene");
@@ -753,7 +814,7 @@ handset.addEventListener("cancel", event => {
 handset.addEventListener("close", () => {
   clearInterval(callTicker);
   callTicker = null;
-  if (document.activeElement === document.body) document.querySelector('.quick [data-view="phone"]')?.focus();
+  if (document.activeElement === document.body) document.querySelector('.phone-control')?.focus();
 });
 
 document.addEventListener("error", event => {
@@ -761,17 +822,22 @@ document.addEventListener("error", event => {
 }, true);
 
 function renderShellArt() {
-  for (const [className, key] of [["hud-art", "UI_shell_header"], ["rail-art", "UI_shell_sidebar"], ["dock-art", "UI_shell_footer"]]) {
+  for (const [className, key] of [["hud-art", "UI_shell_header"], ["dock-art", "UI_shell_footer"]]) {
     const node = document.querySelector("." + className);
     node.innerHTML = image(key);
   }
 }
 
 function renderNavIcons() {
-  for (const element of document.querySelectorAll("nav [data-view]")) {
+  for (const element of document.querySelectorAll("#nav [data-view]")) {
     element.querySelector(".icon")?.remove();
-    element.insertAdjacentHTML("afterbegin", gameIcon(viewIcons[element.dataset.view]));
+    element.insertAdjacentHTML("afterbegin", icon(viewIcons[element.dataset.view]));
   }
+  for (const [selector, name] of [
+    [".dock-control[data-action]", "controls"], [".phone-control", "phone"], [".settings-button", "gear"],
+    ['[data-action="time-pause"]', "pause"], ['[data-action="time-play"]', "play"], ['.time-controls [data-action="wait-menu"]', "fast"],
+    ["#energy-meter > span", "pulse"], ["#stress-meter > span", "pulse"],
+  ]) document.querySelector(selector).innerHTML = icon(name);
 }
 renderNavIcons();
 render();

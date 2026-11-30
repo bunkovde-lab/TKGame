@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { act, evaluation, initial, restore, sceneStatus, visiblePlace } from "../site/campaign-engine.mjs";
+import { act, evaluation, initial, reachableRooms, restore, sceneStatus, visiblePlace } from "../site/campaign-engine.mjs";
 import { places, rooms } from "../site/campaign-world.mjs";
 import { modules, packages, scenes } from "../site/campaign-data.mjs";
 
@@ -186,4 +186,16 @@ test("phone data migrates and keeps the result and time of calls", () => {
   state = run(state, "scene", { id: "S01", choice: 0 });
   assert.equal(state.phone.calls[1].result, "incoming");
   assert.deepEqual(restore(JSON.stringify(state)), state);
+});
+
+test("location strip follows the room graph, preserves saves, and respects access", () => {
+  const start = initial();
+  assert.equal(start.room, "L01a");
+  assert(reachableRooms(start).includes("L01f"));
+  assert.throws(() => run(start, "walk", { id: "L05" }), /Сюда сейчас нельзя пройти/);
+  const bath = run(start, "walk", { id: "L01f" });
+  assert.equal(restore(JSON.stringify(bath)).room, "L01f");
+  assert.equal(run(bath, "leave").room, null);
+  const before = scene(start, "S02");
+  assert.throws(() => run(before, "walk", { id: "L16b" }), /Сюда сейчас нельзя пройти/);
 });

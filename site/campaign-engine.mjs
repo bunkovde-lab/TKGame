@@ -22,8 +22,8 @@ export const presentable = (state, id) => {
 export function initial() {
   return {
     version, minute: 440, fatigue: 12, stress: 18, money: 260,
-    place: "home", room: "L01c", car: { place: "home", inside: false },
-    known: ["P01", "P02", "P27"], team: ["P01"], flags: {}, visits: {}, seen: {},
+    place: "home", room: "L01a", car: { place: "home", inside: false },
+    known: ["P01", "P02", "P27"], team: ["P01"], flags: {}, visits: { L01a: true }, seen: {},
     evidence: {}, jobs: {}, results: {}, drafts: {}, links: [], marks: [],
     selection: { lena: [], iris: [], nora: [] }, findings: {},
     workTrust: 0, closeness: 0, violations: [], decision: null, personal: null,
@@ -224,6 +224,22 @@ const amenities = {
   bill: [8, 0, -3, 40, "Счёт оплачен."],
 };
 
+export function reachableRooms(state) {
+  if (!state.room || state.car.inside) return [];
+  const discovered = new Set([state.room]);
+  const queue = [state.room];
+  for (const id of queue) {
+    for (const item of rooms[id].objects) {
+      const next = item.action === "door" && rooms[item.target];
+      if (!next || discovered.has(next.id) || next.place !== state.place ||
+          next.access && !meets(state, [next.access])) continue;
+      discovered.add(next.id);
+      queue.push(next.id);
+    }
+  }
+  return queue;
+}
+
 export function act(previous, action) {
   const state = structuredClone(previous);
   const { type, id } = action;
@@ -261,6 +277,20 @@ export function act(previous, action) {
       state.visits[state.room] = true;
       if (state.room === "L22") state.flags.marthaVisit = true;
       return output(state, "Вход: " + rooms[state.room].label, "scene");
+    case "walk": {
+      if (!reachableRooms(state).includes(id)) throw Error("Сюда сейчас нельзя пройти");
+      if (state.room === id) return output(state, "", "scene");
+      state.room = id;
+      state.visits[id] = true;
+      return output(state, rooms[id].label, "scene");
+    }
+    case "leave": {
+      const hasExit = reachableRooms(state).some(room => rooms[room].objects.some(item => item.action === "exit"));
+      if (!hasExit && !state.car.inside) throw Error("Выход недоступен");
+      state.car.inside = false;
+      state.room = null;
+      return output(state, "Вы вышли на улицу.", "scene");
+    }
     case "object": {
       const room = rooms[roomId(state)];
       const object = room?.objects.find(item => item.id === id);

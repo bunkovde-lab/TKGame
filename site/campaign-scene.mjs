@@ -1,6 +1,7 @@
-import { phase } from "./campaign-engine.mjs";
+import { meets, phase } from "./campaign-engine.mjs";
 import { actorAssignments } from "./campaign-data.mjs";
-import { people } from "./campaign-world.mjs";
+import { people, rooms } from "./campaign-world.mjs";
+import { iconPath } from "./icons.mjs";
 import { asset, escape, svgImage } from "./campaign-assets.mjs";
 
 // Fixed camera effects are clipped in the same 1920×1080 coordinate system as the art.
@@ -15,25 +16,33 @@ function homeRain(room, ready) {
     <g class="home-rain" clip-path="url(#l01a-window)" pointer-events="none">${drops}</g>
     <ellipse class="home-lamp" cx="468" cy="258" rx="100" ry="168" fill="url(#l01a-light)" pointer-events="none"/>`;
 }
-function artMarker(x, y, label, isDoor = false) {
+function artMarker(x, y, label, symbol) {
   return `<g class="scene-marker" transform="translate(${x} ${y})" pointer-events="none">
-    <path d="M0 -19L19 0L0 19L-19 0Z" class="scene-marker-body"/>
-    ${isDoor ? '<path d="M-7 0H7M1 -6L7 0L1 6" class="scene-marker-symbol"/>' :
-      '<circle cx="-2" cy="-2" r="6" class="scene-marker-symbol"/><path d="M3 3L9 9" class="scene-marker-symbol"/>'}
+    <circle r="25" class="scene-hit-area"/><circle r="23" class="scene-marker-body"/>
+    <g transform="translate(-12 -12)" class="scene-marker-symbol">${iconPath(symbol)}</g>
     <text y="43" text-anchor="middle">${escape(label)}</text></g>`;
 }
+const glyph = object => object.marker || ({
+  door: "door", exit: "exit", car: "car", scene: "evidence",
+  view: { phone: "phone", evidence: "evidence", board: "monitor", journal: "log" }[object.target],
+  amenity: { sleep: "bed", rest: "sofa", coffee: "coffee", cafe: "coffee", shower: "bath", meal: "coffee", bill: "brief" }[object.target],
+})[object.action] || "search";
 
 export function sceneArt(room, cast, state) {
   const variant = room.sensitive && state.settings.gentle ? "_gentle" : "_" + phase(state);
-  const bg = asset(room.background + variant) ? room.background + variant :
-    room.sensitive && state.settings.gentle ? null : room.background + "_day";
+  const bg = (room.sensitive && state.settings.gentle ? [room.background + "_gentle"] :
+    [room.background + variant, room.background + "_day", room.background + "_night"]).find(asset);
   const ready = Boolean(bg && asset(bg));
   const layers = room.objects.map(object => {
     const { id, label, x, y, w, h, z } = object;
-    return { z, html: `<g class="scene-target" data-action="object" data-id="${id}" role="button" tabindex="0" aria-label="${escape(label)}">
+    const access = object.action === "door" && rooms[object.target].access;
+    const locked = access && !meets(state, [access]);
+    return { z, html: `<g class="scene-target${locked ? " scene-target-locked" : ""}" data-action="object" data-id="${id}" role="button"
+      tabindex="0" aria-label="${escape(label)}" ${locked ? 'aria-disabled="true"' : ""}>
+      <title>${escape(label)}</title>
       <rect class="hotspot" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>
       ${svgImage(object.asset, x, y, w, h)}
-      ${ready ? artMarker(x + w / 2, y + h / 2, label, object.action === "door" || object.action === "exit") : `<text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle">${escape(label)}</text>`}</g>` };
+      ${artMarker(x + w / 2, y + h / 2, label, glyph(object))}</g>` };
   });
   cast.forEach(({ person, scene }) => {
     const slot = room.actorSlots[actorAssignments[room.id]?.indexOf(person)];
@@ -43,9 +52,9 @@ export function sceneArt(room, cast, state) {
     layers.push({ z: slot.z, html: `<g class="scene-target actor-target${asset(key) ? " has-actor" : ""}" data-action="dialogue" data-id="${scene}" role="button" tabindex="0" aria-label="${escape(name)}">
       <rect class="actor-slot" x="${slot.x}" y="${slot.y}" width="${slot.w}" height="${slot.h}" rx="16"/>
       ${svgImage(key, slot.x, slot.y, slot.w, slot.h)}
-      ${ready && !asset(key) ? artMarker(slot.x + slot.w / 2, slot.y + slot.h - 45, name) : `<text x="${slot.x + slot.w / 2}" y="${slot.y + slot.h + 32}" text-anchor="middle">${escape(name)}</text>`}</g>` });
+      ${!asset(key) ? artMarker(slot.x + slot.w / 2, slot.y + slot.h - 45, name, "message") : `<text x="${slot.x + slot.w / 2}" y="${slot.y + slot.h + 32}" text-anchor="middle">${escape(name)}</text>`}</g>` });
   });
-  return `<svg class="scene campaign-scene${ready ? " scene-art-ready" : ""}" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-label="${escape(room.label)}">
+  return `<svg class="scene campaign-scene${ready ? " scene-art-ready" : ""}" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-label="${escape(room.label)}">
     <rect width="1920" height="1080" fill="#262b2c"/>
     <path d="M0 0H1920L1600 240H320ZM0 1080L320 740H1600L1920 1080Z" fill="#383633"/>
     <path d="M320 240H1600V740H320Z" fill="#303334" stroke="#645d4d" stroke-width="4"/>
