@@ -78,6 +78,7 @@ const back = door("L04c", "Коридор");
 const car = object("car", "Служебный автомобиль", "car");
 
 function room(id, place, label, objects, options = {}) {
+  const { objectSlots = {}, ...roomOptions } = options;
   const doors = objects.filter(o => ["door", "exit"].includes(o.action));
   const props = objects.filter(o => !doors.includes(o));
   return [id, { id, place, label, cameraId: id + ".cam1", background: "BG_" + id,
@@ -90,19 +91,24 @@ function room(id, place, label, objects, options = {}) {
     objects: [
       ...doors.map((o, index) => ({
         ...o, x: 58 + index % 5 * 365, y: index < 5 ? 85 : 805, w: 273,
-        h: index < 5 ? 205 : 165, z: 20, asset: "OBJ_" + id + "_" + o.id,
+        h: index < 5 ? 205 : 165, z: 20, asset: "OBJ_" + id + "_" + o.id, ...objectSlots[o.id],
       })),
       ...props.map((o, index) => ({
         ...o, x: 80 + index % 3 * 278, y: index < 3 ? 430 : 620, w: 256,
-        h: 145, z: 30, asset: "OBJ_" + id + "_" + o.id,
+        h: 145, z: 30, asset: "OBJ_" + id + "_" + o.id, ...objectSlots[o.id],
       })),
-    ], ...options }];
+    ], ...roomOptions }];
 }
 
 export const rooms = Object.fromEntries([
   room("L01a", "home", "Дом Алекса · прихожая", [
     exit, door("L01b", "Гостиная и кухня"), door("L01c", "Спальня"), prop("keys", "Ключи и жетон", "Вы заберёте ключи и жетон при выходе."),
-  ]),
+  ], { objectSlots: {
+    exit: { x: 0, y: 78, w: 290, h: 860 },
+    to_l01b: { x: 860, y: 158, w: 320, h: 612 },
+    to_l01c: { x: 1290, y: 215, w: 226, h: 537 },
+    keys: { x: 548, y: 539, w: 170, h: 49 },
+  } }),
   room("L01b", "home", "Дом Алекса · кухня", [
     door("L01a", "Прихожая"), door("L01c", "Спальня"), amenity("meal", "Позавтракать"),
     amenity("coffee", "Сварить кофе"), prop("photo", "Ящик с фотографией", "Снимок с Викторией лежит лицом вниз. Тогда вы ещё жили вместе."),

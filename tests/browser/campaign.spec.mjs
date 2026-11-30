@@ -204,3 +204,29 @@ test("ending the introductory call early leaves it available without advancing t
   await handset.getByRole("button", { name: /Входящий вызов/ }).click();
   await expect(handset.getByRole("button", { name: "Ответить", exact: true })).toBeVisible();
 });
+
+
+test("illustrated foyer: published art, calibrated interaction and capture", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  await nav(page, "Локация");
+  await object(page, "to_l01a");
+  const camera = page.locator(".campaign-scene");
+  await expect(camera).toHaveClass(/scene-art-ready/);
+  await expect(camera.locator('image[href$="/l01a/bg_day.webp"]')).toHaveCount(1);
+  await expect(camera.locator('image[href$="/l01a/foreground.webp"]')).toHaveCount(1);
+  await expect(camera.locator('image[href$="/l01a/props/keys.webp"]')).toHaveCount(1);
+  await expect(camera.locator(".home-rain")).toBeVisible();
+  for (const href of await camera.locator("image").evaluateAll(images => images.map(i => i.getAttribute("href")))) {
+    const size = await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth, img.naturalHeight]; }, href);
+    expect(size[0]).toBeGreaterThan(0);
+  }
+  await page.screenshot({ path: testInfo.outputPath("foyer-1920x1080.png"), animations: "disabled" });
+  await camera.locator('[data-id="keys"]').click();
+  await expect(page.locator("#modal")).toContainText("ключи и жетон");
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.screenshot({ path: testInfo.outputPath("foyer-1280x800.png"), animations: "disabled" });
+  await camera.locator('[data-id="to_l01b"]').click();
+  await expect(heading(page, "Дом Алекса · кухня")).toBeVisible();
+});

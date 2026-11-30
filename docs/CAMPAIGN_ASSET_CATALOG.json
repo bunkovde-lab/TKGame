@@ -649,30 +649,30 @@
     "OBJ_L01a_exit": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01a/props/exit.webp",
-      "width": 546,
-      "height": 410,
-      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+      "width": 580,
+      "height": 1720,
+      "description": "На улицу. RGBA, x/y/w/h 0/78/290/860, z 20."
     },
     "OBJ_L01a_to_l01b": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01a/props/to_l01b.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Гостиная и кухня. RGBA, x/y/w/h 423/85/273/205, z 20."
+      "width": 640,
+      "height": 1224,
+      "description": "Гостиная и кухня. RGBA, x/y/w/h 860/158/320/612, z 20."
     },
     "OBJ_L01a_to_l01c": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01a/props/to_l01c.webp",
-      "width": 546,
-      "height": 410,
-      "description": "Спальня. RGBA, x/y/w/h 788/85/273/205, z 20."
+      "width": 452,
+      "height": 1074,
+      "description": "Спальня. RGBA, x/y/w/h 1290/215/226/537, z 20."
     },
     "OBJ_L01a_keys": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01a/props/keys.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Ключи и жетон. RGBA, x/y/w/h 80/430/256/145, z 30."
+      "width": 340,
+      "height": 98,
+      "description": "Ключи и жетон. RGBA, x/y/w/h 548/539/170/49, z 30."
     },
     "BG_L01b_day": {
       "pack": "02-home-transport",

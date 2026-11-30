@@ -92,3 +92,19 @@ button.investigate { border-left: 3px solid #aa8955; }
   .hud-cell progress { width: 78px; }
   #budget { display: none; }
 }
+
+/* Illustrated camera: preserve the image; hitboxes remain keyboard/pointer accessible. */
+.scene-art-ready .scene-target { cursor: pointer; outline: none; }
+.scene-art-ready .hotspot, .scene-art-ready .actor-slot { fill: transparent; stroke: transparent; pointer-events: all; }
+.scene-art-ready .scene-target:hover .hotspot, .scene-art-ready .scene-target:focus-visible .hotspot,
+.scene-art-ready .scene-target:hover .actor-slot, .scene-art-ready .scene-target:focus-visible .actor-slot { fill: #cfad7411; stroke: #d9bd8466; stroke-width: 2; }
+.scene-marker-body { fill: #1d2225dd; stroke: #d3b37a; stroke-width: 2; }
+.scene-marker-symbol { fill: none; stroke: #f2e7cf; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.scene-art-ready .scene-marker text { font-size: 20px; stroke-width: 5; fill: #f4e8d1; }
+.scene-target:hover .scene-marker-body, .scene-target:focus-visible .scene-marker-body { fill: #a4834b; stroke: #fff0ce; }
+.home-rain { stroke: #a9c9dc; stroke-width: 1.7; opacity: .30; }
+.home-rain path { animation: foyer-rain 1.5s linear infinite; }
+.home-lamp { animation: foyer-light 7s ease-in-out infinite alternate; }
+@keyframes foyer-rain { 0% { transform: translateY(-20px); opacity: 0; } 25% { opacity: .8; } 100% { transform: translateY(55px); opacity: 0; } }
+@keyframes foyer-light { from { opacity: .6; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .home-rain path, .home-lamp { animation: none; } }
