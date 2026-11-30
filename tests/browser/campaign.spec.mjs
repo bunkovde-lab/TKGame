@@ -9,7 +9,7 @@ const nav = (page, name) => page.locator("#nav").getByRole("button", { name, exa
 
 async function scene(page, id, choice = 0) {
   await main(page).locator(`aside button[data-id="${id}"][data-action^="dialogue"]`).click();
-  await page.locator("dialog").locator(`button[data-id="${id}:${choice}"]`).click();
+  await page.locator("#modal").locator(`button[data-id="${id}:${choice}"]`).click();
   await button(page, "Продолжить").click();
 }
 
@@ -29,8 +29,10 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await expect(page.getByText("День 1", { exact: false }).first()).toBeVisible();
   await expect(main(page).getByText("Муниципальная территория", { exact: true })).toHaveCount(0);
   await button(page, "Виктория Рид · Ответить").click();
+  await page.locator("#handset").getByRole("button", { name: "Ответить", exact: true }).click();
   await at(page, "choose", "S01:0").click();
   await button(page, "Продолжить").click();
+  await page.locator("#handset").getByRole("button", { name: "Убрать телефон" }).click();
   await nav(page, "Локация");
   await object(page, "to_l01a");
   await object(page, "exit");
@@ -62,9 +64,9 @@ test("prologue, city route, physical scene, interview and medical save", async (
   await expect(main(page).locator(".job-row").filter({ hasText: "Окончательное заключение по Лене" }).getByText("Результат зарегистрирован")).toBeVisible();
   await button(page, "Улики").click();
   await at(page, "evidence", "E03").click();
-  await expect(page.locator("dialog").getByText("Окончательное заключение зарегистрировано.")).toBeVisible();
+  await expect(page.locator("#modal").getByText("Окончательное заключение зарегистрировано.")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).not.toBeVisible();
+  await expect(page.locator("#modal")).not.toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -85,7 +87,87 @@ test("responsive map, route controls and dialog keyboard access", async ({ page 
   await expect(page.locator(".map")).not.toHaveAttribute("viewBox", before);
   await button(page, "Виктория Рид · Ответить").focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("#handset")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(page.locator("#handset")).not.toBeVisible();
+});
+
+test("phone preserves the current map and stores read messages and calls", async ({ page }) => {
+  const handset = page.locator("#handset");
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Поиск адреса" }).fill("Бюро");
+  await button(page, "Найти").click();
+  await button(page, "Приблизить").click();
+  const mapWindow = await page.locator(".map").getAttribute("viewBox");
+  const phone = button(page, "Телефон");
+  await expect(phone).toHaveAttribute("data-unread", "3");
+  await phone.click();
+  await handset.getByRole("button", { name: /^Сообщения/ }).click();
+  await handset.locator('[data-action="phone-thread"][data-id="P27"]').click();
+  await expect(handset.getByText("Заедь как-нибудь. Хлеб остынет.")).toBeVisible();
+  await handset.getByRole("button", { name: "Позвонить" }).click();
+  await expect(handset.getByText("Вызов завершён")).toBeVisible();
+  await handset.getByRole("button", { name: "Домой на телефоне" }).click();
+  await handset.getByRole("button", { name: "Вызовы" }).click();
+  await expect(handset.getByText("Исходящий · ответил")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(handset).not.toBeVisible();
+  await expect(page.locator(".map")).toHaveAttribute("viewBox", mapWindow);
+  await expect(page.locator(".destination").getByRole("heading", { name: "Бюро экспертиз" })).toBeVisible();
+  await button(page, "Сохранить").click();
+  await page.reload();
+  await button(page, "Загрузить").click();
+  await phone.click();
+  await handset.getByRole("button", { name: "Вызовы" }).click();
+  await expect(handset.getByText("Марта Мерсер")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 640 });
+  const box = await handset.boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  expect(box.y + box.height).toBeLessThanOrEqual(640);
+});
+
+test("map scales from its viewport and supports pointer and keyboard movement", async ({ page }) => {
+  await page.setViewportSize({ width: 1536, height: 864 });
+  await page.goto("/");
+  const map = page.locator(".map");
+  const viewport = await map.boundingBox();
+  const initial = (await map.getAttribute("viewBox")).split(" ").map(Number);
+  expect(initial[2] / initial[3]).toBeCloseTo(viewport.width / viewport.height, 3);
+  await button(page, "Приблизить").click();
+  const zoomed = await map.getAttribute("viewBox");
+  await map.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(map).not.toHaveAttribute("viewBox", zoomed);
+  const shifted = await map.getAttribute("viewBox");
+  await page.mouse.move(viewport.x + viewport.width * .5, viewport.y + viewport.height * .47);
+  await page.mouse.down();
+  await page.mouse.move(viewport.x + viewport.width * .32, viewport.y + viewport.height * .35, { steps: 5 });
+  await page.mouse.up();
+  await expect(map).not.toHaveAttribute("viewBox", shifted);
+  await expect(page.locator("#map-scale")).toContainText("км");
+});
+
+test("interface art hooks render published layers and retain controls on a missing image", async ({ page }) => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="none"/></svg>';
+  const fixture = (path, width, height) => ({ path: "assets/campaign/" + path, width, height });
+  await page.route("**/assets/campaign/packs.json", route => route.fulfill({ json: { packs: ["interface-test.json"] } }));
+  await page.route("**/assets/campaign/interface-test.json", route => route.fulfill({ json: { assets: {
+    BG_MAP_city: fixture("map/city.webp", 1800, 1100),
+    UI_handset_frame: fixture("interface/handset/frame.webp", 880, 1600),
+    UI_handset_app_calls: fixture("interface/handset/calls.webp", 192, 192),
+    BG_menu_case: fixture("interface/menus/case.webp", 1600, 440),
+  } } }));
+  await page.route("**/assets/campaign/**/*.webp", route => route.request().url().endsWith("calls.webp") ?
+    route.fulfill({ status: 404 }) : route.fulfill({ contentType: "image/svg+xml", body: svg }));
+  await page.goto("/");
+  await expect(page.locator(".atlas-base image")).toHaveAttribute("href", "assets/campaign/map/city.webp");
+  await button(page, "Телефон").click();
+  await expect(page.locator(".handset-frame")).toBeVisible();
+  await page.locator("#handset").getByRole("button", { name: "Вызовы" }).click();
+  await expect(page.locator("#handset").getByText("Журнал вызовов пуст.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await nav(page, "Дело");
+  await expect(page.locator(".menu-art img")).toHaveAttribute("src", "assets/campaign/interface/menus/case.webp");
 });

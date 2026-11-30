@@ -1,0 +1,222 @@
+:root {
+  --ink: #ece5d9;
+  --gold: #dfbf86;
+  --edge: #494437;
+  --accent: #f1cb81;
+  --map-control: #202626f5;
+  --paper: #242726;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body { background: #151817; }
+.hud,.bottom,#nav { position: relative; isolation: isolate; }
+.shell-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.shell-art img { width: 100%; height: 100%; object-fit: cover; opacity: .52; }
+.rail-art img { object-position: center bottom; }
+.hud {
+  min-height: 62px;
+  background: radial-gradient(ellipse at 7% 0%, #3c3830 0, transparent 32%), linear-gradient(#252625, #161817);
+}
+.hud .brand { padding-inline: 13px 22px; }
+.hud .brand strong { letter-spacing: .09em; }
+.hud .brand small { color: #c5b399; }
+.hud-cell { border-color: #504940; }
+.hud #clock strong { margin-inline: 8px 0; }
+#nav { background: linear-gradient(165deg, #232626, #151817 72%); }
+#nav button { min-height: 48px; }
+#nav button[aria-current=true] { box-shadow: inset 0 1px #78644985, inset 0 -1px #78644985; }
+.bottom { background: linear-gradient(#222524, #161817); }
+.crew-card { min-height: 49px; }
+.quick button { position: relative; flex: 0 0 auto; }
+.quick button[data-unread]:not([data-unread=""])::after {
+  content: attr(data-unread);
+  position: absolute; right: 3px; top: 2px; min-width: 16px; min-height: 16px;
+  padding-inline: 3px; border-radius: 10px; background: #964739; color: #fff1d7; font: 700 10px/16px system-ui; text-align: center;
+}
+.notification { align-self: stretch; display: grid; align-content: center; }
+
+.map-layout { min-height: max(535px, calc(100dvh - 151px)); grid-template-columns: minmax(210px, 19%) minmax(0, 1fr) minmax(256px, 24%); }
+.search-pane, .destination { background: linear-gradient(150deg, #252827, #1a1d1c 74%); padding: 17px 14px; }
+.search-pane h1, .destination-title h2 { letter-spacing: .005em; }
+.search-pane h1 { margin: 1px 0 14px; font-size: 22px; }
+.searchbox { border-color: #726650; box-shadow: 0 3px 8px #0003; }
+.searchbox input { font-size: 13px; }
+.searchbox button { background-color: #242723; }
+.results { gap: 7px; }
+.search-result { padding: 11px 8px; background: linear-gradient(145deg, #2b2e2c, #212321); }
+.search-result.selected { background: linear-gradient(115deg, #4b4030, #2c2922); border-color: #b59b6c; box-shadow: inset 3px 0 #d5ad70; }
+.search-result strong { font-weight: 650; }
+.search-result small { font-size: 11px; }
+.destination-preview { background: radial-gradient(ellipse at 62% 10%, #484139, #2b2d2b 48%, #181b1a 80%); }
+.place-category { z-index: 1; position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 4px; color: #f3ddc4; background: #683c32e8; font-size: 11px; }
+.destination .detail-row { min-height: 39px; }
+.venue-status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 100%; background: #c98870; }
+.venue-status.is-open::before { background: #9fbf8d; box-shadow: 0 0 8px #acd19a77; }
+.destination-actions { margin-top: 8px; }
+.destination-actions button:not(.primary) { background: linear-gradient(#303332, #222525); }
+.destination-actions button:hover:not(.primary) { background: #433828; }
+.map-pane { min-height: 530px; background: #313b39; }
+.map-pane .map { height: 100%; min-height: 0; width: 100%; touch-action: none; }
+.map-controls { position: absolute; display: flex; justify-content: space-between; pointer-events: none; left: 13px; right: 13px; top: 13px; gap: 7px; }
+.map-controls .map-filters, .map-controls .map-tools { position: static; transform: none; pointer-events: auto; }
+.map-controls .map-filters { align-self: flex-start; max-width: 82%; justify-content: flex-start; padding: 5px; border-color: #6c6756; border-radius: 7px; background: #192021e8; }
+.map-controls .map-tools { gap: 5px; }
+.map-controls .map-tools button {
+  width: 37px; min-height: 37px; padding: 4px; background: var(--map-control); color: #f0dfbc;
+  border-color: #676352; font-size: 20px; box-shadow: 0 3px 6px #0005;
+}
+.map-compass { top: 139px; left: auto; right: 13px; background: #222a2ae6; width: 37px; padding: 3px 0 7px; border-radius: 50%; line-height: 15px; font-weight: 650; font-size: 11px; border-color: #7b7560; }
+.map-compass i { display: block; width: 12px; height: 12px; margin: auto; background: #dbc79d; clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%); }
+.map text.district-name { font-size: 22px; fill: #d9d4be; stroke: #323b38; stroke-width: 4.5px; letter-spacing: .075em; }
+.map text.street-name { font: 14px system-ui; fill: #d8d7c9; text-anchor: middle; stroke: #313832; stroke-width: 3px; paint-order: stroke; }
+.street-labels { display: none; }
+.show-streets .street-labels { display: inline; }
+.city-pin { color: #f8e8c6; --pin: #d9c29a; --marker: #2c3534; }
+.city-pin.pin-social { --pin: #b6c9a8; --marker: #34443a; }
+.city-pin.pin-case { --pin: #f2a68b; --marker: #5a3029; }
+.city-pin.pin-car { --pin: #f4d27b; --marker: #4c4125; color: #ffe6a0; }
+.city-pin .pin-body,.city-pin .pin-label { fill: var(--marker); stroke: var(--pin); }
+.city-pin .pin-body { stroke-width: 1.6; }
+.city-pin .pin-label { fill: #182020ed; stroke-width: .75; }
+.city-pin.pin-active .pin-body,.city-pin:hover .pin-body,.city-pin:focus-visible .pin-body { stroke: #fff0c9; stroke-width: 2.3; }
+.city-pin text { fill: #f7efda; font-size: 11.5px; }
+.route-shadow { stroke: #272319; stroke-width: 10; vector-effect: non-scaling-stroke; }
+.route-line { stroke: #f7c95b; stroke-width: 5; vector-effect: non-scaling-stroke; }
+.route-summary { pointer-events: none; position: absolute; bottom: 15px; left: 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #807051; border-radius: 7px; background: #1d2221f2; padding: 8px 11px; }
+.route-summary strong, .route-summary small { display: block; }
+.route-summary strong { color: #ffdc90; font-size: 16px; }
+.route-summary small { margin-top: 1px; color: #ded0b7; }
+.map-scale { position: absolute; right: 14px; bottom: 14px; padding: 4px 6px 5px; border-radius: 4px; background: #1b2222db; text-align: center; font-size: 10px; pointer-events: none; }
+.map-scale::after { content: ""; display: block; border: 1px solid #e5dac2; border-top: 0; height: 4px; width: var(--scale-width, 36px); margin: 1px auto 0; }
+
+main:not(.map-screen) { background: radial-gradient(ellipse at 10% 0%, #343028 0, transparent 50%), #181c1c; }
+.game-screen { max-width: 1320px; margin-inline: auto; position: relative; isolation: isolate; }
+.game-screen > h1 { font: 600 clamp(24px, 2vw, 33px) Georgia, serif; color: #f0d8ad; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid #6e5d44; }
+.game-screen .panel { background: linear-gradient(151deg, #282c2b, #202424); border-color: #514a3c; box-shadow: 0 4px 13px #0002; }
+.game-screen .panel h2 { color: #e6d3b0; }
+.game-screen .panel:not(.scene-panel) { padding: 15px; }
+.game-screen .scene-actions { max-height: min(66dvh, 780px); overflow: auto; }
+.game-screen .scene-actions button { flex: 0 0 auto; }
+.game-screen .quest p, .game-screen .content-panel p { max-width: 72ch; line-height: 1.55; }
+.game-screen .quest { padding: 14px; }
+.game-screen .evidence-card { min-height: 96px; }
+.game-screen .evidence-card:hover { box-shadow: inset 3px 0 var(--gold); }
+#modal { background: linear-gradient(150deg, #2c2d28, #202423 55%); }
+.dialog-head { background: linear-gradient(95deg, #3b3328, #262925 65%); }
+.dialog-speaker { align-items: center; }
+.dialog-speaker .avatar { border-radius: 7px; }
+
+#handset {
+  position: fixed; inset: auto 26px 16px auto; margin: 0;
+  width: min(410px, calc(100vw - 24px), calc((100dvh - 32px) * .55));
+  max-width: none; max-height: none; border: 0; padding: 0; overflow: visible; background: transparent;
+  color: #f1eadf;
+}
+#handset[open] { animation: handset-arrive .17s ease-out; }
+#handset::backdrop { background: #0c1012a6; }
+@keyframes handset-arrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.handset-case {
+  position: relative; aspect-ratio: 880 / 1600; container-type: inline-size;
+  border-radius: 11% / 6%; box-shadow: 0 13px 40px #000c, 0 0 0 1px #746c5d;
+  background: linear-gradient(133deg, #64635c 0, #242724 12%, #111412 66%, #3f4039 100%);
+}
+.handset-case::before, .handset-case::after { content: ""; position: absolute; z-index: -1; border-radius: 4px; width: 6px; background: #77736a; }
+.handset-case::before { right: -3px; top: 27%; height: 11%; }
+.handset-case::after { left: -3px; top: 21%; height: 9%; }
+.handset-display {
+  position: absolute; inset: 2.75% 5.45455%; display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  isolation: isolate; overflow: hidden; border-radius: 10% / 5%; background: radial-gradient(ellipse at 22% 0%, #303a3c 0, transparent 50%), #171e21;
+  box-shadow: 0 0 0 2px #111312; font-size: clamp(11px, 3.7cqw, 15px);
+}
+.handset-frame,.handset-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.handset-frame { z-index: 3; }
+.handset-wallpaper { z-index: -1; object-fit: cover; opacity: .41; }
+.phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 3.1% 8% 1.2%; font-size: .9em; font-weight: 650; }
+.phone-notch { position: absolute; width: 23%; height: 40%; bottom: 23%; left: 38.5%; background: #101415; border-radius: 18px; box-shadow: 0 0 0 1px #3c4240; }
+.phone-indicators { display: flex; align-items: center; gap: 6px; }
+.phone-signal { width: 12px; height: 9px; background: #e8e6d9; clip-path: polygon(0 100%,0 76%,28% 76%,28% 53%,51% 53%,51% 30%,74% 30%,74% 0,100% 0,100% 100%); }
+.phone-battery { border: 1px solid #d7d8cc; outline: 1px solid #191f21; width: 16px; height: 8px; border-radius: 2px; box-shadow: inset 10px 0 #e9e5d6; }
+.phone-header { background: none; border: 0; border-bottom: 1px solid #d9d2b924; padding: 1.7% 5%; justify-content: space-between; gap: 0; flex-wrap: nowrap; }
+.phone-heading { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.phone-heading h2 { font-size: 1.12em; margin: 0; overflow-wrap: anywhere; }
+#handset button { min-height: 0; padding: 0; }
+#handset button.phone-back, #handset button.phone-dismiss { width: 32px; height: 34px; display: grid; place-content: center; background: #f5f2db0d; border: 1px solid #f1dfab1c; color: #eedab8; border-radius: 10px; font-size: 23px; flex: none; }
+#handset button.phone-back { margin-right: 3px; }
+#handset button.phone-back:hover, #handset button.phone-dismiss:hover { background: #d1c5a73b; }
+.phone-content { min-height: 0; padding: 4% 6%; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
+.phone-error { padding: 0 6%; color: #ffc3a9; margin: 0; }
+.phone-error:empty { display: none; }
+.phone-home-time { display: grid; gap: 2px; text-align: center; margin: 1.1em 0 1em; }
+.phone-home-time strong { font: 320 clamp(32px, 15cqw, 64px)/.98 system-ui; letter-spacing: -.045em; }
+.phone-home-time span { color: #c8cec6; font-size: .85em; }
+.phone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 5px; margin: 1.2em 0; }
+#handset button.phone-app { border: 0; background: none; display: grid; justify-items: center; align-content: start; gap: 6px; color: #f4eedf; font-size: .82em; }
+.phone-app-icon { display: grid; place-items: center; position: relative; width: 15cqw; height: 15cqw; border-radius: 29%; color: #fcf5e3; box-shadow: inset 0 1px #fff4, 0 4px 10px #0005; }
+.phone-app-icon > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.phone-app-icon > .icon { color: inherit; width: 53%; height: 53%; }
+.phone-app-icon.app-messages { background: linear-gradient(140deg, #758e77, #3d6854); }
+.phone-app-icon.app-contacts { background: linear-gradient(140deg, #829395, #4b5faa); }
+.phone-app-icon.app-requests { background: linear-gradient(140deg, #9e7953, #775039); }
+.phone-app-icon.app-calls { background: linear-gradient(140deg, #5a876f, #305e61); }
+.phone-app-icon.app-map { background: linear-gradient(140deg, #777f68, #435659); }
+.phone-badge { position: absolute; right: -4px; top: -4px; z-index: 1; padding-inline: 5px; min-width: 18px; border-radius: 9px; background: #a04f42; color: #fff1df; font-size: 10px; line-height: 18px; }
+#handset button.phone-notification, #handset button.phone-row { display: flex; align-items: center; gap: 8px; text-align: left; width: 100%; padding: 8px; border-radius: 9px; background: #b7c2ba10; border: 1px solid #b8c4ba25; }
+#handset button.phone-row { margin: 0 0 5px; min-height: 46px; }
+#handset button.phone-notification:hover,#handset button.phone-row:hover { border-color: #d2b38295; background: #d1c5a727; }
+.phone-notification > span:nth-child(2),.phone-row-copy { min-width: 0; flex: 1; }
+.phone-notification strong,.phone-notification small,.phone-row-copy strong,.phone-row-copy small { display: block; }
+.phone-row-copy small, .phone-notification small, .phone-row-tail { font-size: .84em; color: #c5c9bc; }
+.phone-thread-row small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-row-tail { display: grid; justify-items: end; gap: 5px; align-self: flex-start; }
+.phone-unread { width: 7px; height: 7px; background: #f2c681; border-radius: 50%; }
+.phone-avatar { position: relative; display: grid; place-content: center; flex: none; width: 2.7em; height: 2.7em; overflow: hidden; border-radius: 50%; background: #58665e; color: #ecdfbc; font-size: .88em; border: 1px solid #d4c5ab55; }
+.phone-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone-chat { display: grid; justify-items: start; align-content: start; gap: 8px; }
+.phone-bubble { padding: 9px 13px; border-radius: 12px 12px 12px 3px; background: #35413d; max-width: 92%; line-height: 1.45; }
+.phone-bubble p { margin: 3px 0 0; overflow-wrap: anywhere; }
+.phone-bubble small { color: #cfcec0; font-size: .76em; }
+.phone-empty { color: #c9ccbf; margin: 0; padding: 10px 2px; }
+.phone-call-card { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 12px 4px; }
+.phone-call-card h3 { margin: 0; color: #f5e3c4; font-size: 1.4em; }
+.phone-call-card .phone-avatar { width: 5.7em; height: 5.7em; font-size: 1.2em; }
+.phone-call-card p { margin: 0; color: #d1d4c7; }
+.phone-voice { padding-top: 1.35em; min-height: 100%; justify-content: center; align-content: start; }
+.phone-voice .phone-call-status { margin-top: 8px; }
+.phone-call-controls { display: grid; justify-items: stretch; gap: 6px; margin-top: 1em; }
+#handset button.phone-cta,#handset button.phone-secondary { min-height: 36px; border: 1px solid #b3b9a955; padding: 7px 13px; border-radius: 9px; font-size: .95em; }
+#handset button.phone-cta { background: #496d56; color: #f0ffec; }
+#handset button.phone-secondary { background: #ffffff12; }
+.phone-bottom { text-align: center; border-top: 1px solid #f2eed71b; }
+#handset button.phone-home-button { width: 50%; height: 30px; border: 0; border-radius: 8px; background: transparent; }
+.phone-home-button span { display: block; width: 65%; height: 4px; border-radius: 9px; background: #e3dfd2; margin: auto; }
+#handset button.phone-home-button:hover span { background: #fff7d7; }
+
+@media (max-width: 1160px) {
+  .map-layout { grid-template-columns: minmax(167px, 21%) minmax(0, 1fr) minmax(210px, 24%); }
+  .search-pane,.destination { padding: 12px 10px; }
+}
+@media (max-width: 850px) {
+  .map-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-pane { min-height: 370px; }
+  .game-screen .scene-actions { max-height: none; }
+}
+@media (max-width: 700px) {
+  #handset { inset: auto 0 10px; margin-inline: auto; }
+}
+@media (max-width: 450px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .map-pane { min-height: 305px; }
+  .map-controls { left: 7px; right: 7px; top: 7px; }
+  .map-compass { right: 7px; top: 132px; }
+  .map-controls .map-filters { gap: 3px; padding: 3px; }
+  .map-controls .map-filters button { font-size: 10px; }
+  .route-summary { bottom: 7px; left: 7px; }
+  .hud .brand { padding-inline: 6px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { #handset[open] { animation: none; } }
+
+.menu-art { position: absolute; z-index: -1; inset: -18px 0 auto; height: min(37vh, 300px); overflow: hidden; pointer-events: none; }
+.menu-art img { width: 100%; height: 100%; object-fit: cover; opacity: .38; mask-image: linear-gradient(#000 28%, transparent); }
+.dialog-art { position: absolute; inset: 0 0 auto; height: 80px; pointer-events: none; }
+.dialog-art img { width: 100%; height: 100%; object-fit: cover; opacity: .37; mask-image: linear-gradient(#000, transparent); }
+.dialog-head { position: relative; background: linear-gradient(95deg, #3b3328ba, #262925a0 65%); }

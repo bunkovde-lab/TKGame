@@ -15,6 +15,27 @@ entry("01-map", "BG_MAP_city", "map/city.webp", MW, MH,
   "Атлас Брейвенпорта, строго по силуэту и координатам движка. Без пинов, текста, маршрута и средств навигации.");
 entry("01-map", "UI_noir_shell", "ui/noir_shell.webp", 1920, 1080, "Резерв под декоративную фактуру оболочки вне интерфейсных элементов.");
 
+const interfacePack = "11-bravenport-interface";
+entry(interfacePack, "UI_handset_frame", "interface/handset/frame.webp", 880, 1600,
+  "RGBA, фронтальная рамка смартфона. Окно экрана x48, y44, w784, h1512 полностью прозрачное. Скругления окна 10% / 5%.");
+entry(interfacePack, "BG_handset_wallpaper", "interface/handset/wallpaper.webp", 784, 1512,
+  "Тёмные малоконтрастные обои, весь экран, без элементов ОС, цифр или букв.");
+for (const [id, title] of Object.entries({
+  messages: "Сообщения", contacts: "Контакты", requests: "Запросы",
+  calls: "Вызовы", map: "Карта",
+})) entry(interfacePack, "UI_handset_app_" + id, "interface/handset/" + id + ".webp", 192, 192,
+  title + " · RGBA, скруглённая плитка с пиктограммой без подписи.");
+for (const [id, width, height, title] of [
+  ["shell_header", 2048, 160, "Верхняя строка, угольный металл, мягкая подсветка."],
+  ["shell_sidebar", 288, 1536, "Левая панель, низкоконтрастная городская фактура ближе к нижней части."],
+  ["shell_footer", 2048, 220, "Нижняя панель, спокойная матовая фактура."],
+  ["sheet_header", 1440, 220, "Верх диалогов и настроек, матовая сталь и приглушённая латунь."],
+]) entry(interfacePack, "UI_" + id, "interface/shell/" + id + ".webp", width, height, title + " RGBA, без текста и рамок кнопок.");
+for (const [id, title] of Object.entries({
+  case: "Дело и прокурорская проверка", files: "Доска, улики, архив и журнал", workspace: "Локация, команда и экспертизы",
+})) entry(interfacePack, "BG_menu_" + id, "interface/menus/" + id + ".webp", 1600, 440,
+  title + " · атмосферная панорама для верхней части экрана.");
+
 const packs = {
   home: "02-home-transport", victoria: "02-home-transport",
   b0: "03-police", harbor: "04-harbor-forensics", b6: "04-harbor-forensics",

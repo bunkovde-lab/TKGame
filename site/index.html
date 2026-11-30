@@ -7,9 +7,11 @@
   <title>Детектив · Ни одна не исчезла</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./campaign.css">
+  <link rel="stylesheet" href="./campaign-interface.css">
 </head>
 <body>
   <header class="hud">
+    <span class="shell-art hud-art" aria-hidden="true"></span>
     <div class="brand"><strong>ДЕТЕКТИВ</strong><small>БРЕЙВЕНПОРТ</small></div>
     <div class="hud-cell" id="clock"></div>
     <div class="hud-cell fatigue-cell"><span>Усталость <b id="fatigue"></b></span><progress id="fatiguebar" max="100" value="0"></progress></div>
@@ -20,19 +22,22 @@
   </header>
   <div class="workspace">
     <nav id="nav" aria-label="Экраны">
+      <span class="shell-art rail-art" aria-hidden="true"></span>
       <button data-view="map">Карта города</button><button data-view="scene">Локация</button><button data-view="case">Дело</button>
       <button data-view="team">Команда</button><button data-view="contacts">Контакты</button><button data-view="archive">Архив</button>
     </nav>
     <main id="screen"></main>
   </div>
   <footer class="bottom">
+    <span class="shell-art dock-art" aria-hidden="true"></span>
     <section class="crew"><div class="eyebrow">Оперативная группа <span id="crewcount"></span></div><div id="crewstrip"></div></section>
-    <section class="notification"><div class="eyebrow">Связь</div><button id="notice-link" data-action="dialogue" data-id="S01">Виктория Рид · Ответить</button><span id="notice" role="status" aria-live="polite"></span></section>
+    <section class="notification"><div class="eyebrow">Связь</div><button id="notice-link" data-action="phone-incoming">Виктория Рид · Ответить</button><span id="notice" role="status" aria-live="polite"></span></section>
     <nav class="quick" aria-label="Инструменты">
-      <button data-view="phone">Телефон</button><button data-view="board">Доска</button><button data-view="evidence">Улики</button>
+      <button data-view="phone" aria-label="Телефон">Телефон</button><span id="phone-unread-label" class="sr-only"></span><button data-view="board">Доска</button><button data-view="evidence">Улики</button>
       <button data-view="lab">Экспертизы</button><button data-view="journal">Журнал</button><button id="wait" data-action="wait-menu">Ждать</button>
     </nav>
   </footer>
+  <dialog id="handset" aria-labelledby="handset-title"></dialog>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
   <script type="module" src="./campaign-app.mjs"></script>
 </body>

@@ -14,6 +14,7 @@ npm run serve
 - `npm test` — правила и сквозные проверки четырёх рабочих исходов.
 - `npm run validate:assets` — камеры, каталоги и подключённые паки.
 - `npx playwright install chromium`, затем `npm run test:browser` — тесты браузера.
+- [ТЗ на карту, меню и телефон](docs/INTERFACE_ART_BRIEF.md).
 - [Паки для дизайнера](docs/CAMPAIGN_ASSET_PACKS.md) и [каталог слотов](docs/CAMPAIGN_ASSET_CATALOG.json).
 - [Архитектура](docs/ENGINE.md).
 

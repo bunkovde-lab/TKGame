@@ -1,4 +1,5 @@
 import { route } from "./city.mjs";
+import { atlasEdges } from "./campaign-atlas.mjs";
 import { places, rooms, people, schedules } from "./campaign-world.mjs";
 import { actions, evidence, jobs, modules, outcomes, packages, scenes } from "./campaign-data.mjs";
 
@@ -12,7 +13,7 @@ export const time = state => [Math.floor(state.minute % 1440 / 60), state.minute
 export const hour = state => Math.floor(state.minute % 1440 / 60);
 export const phase = state => hour(state) < 6 || hour(state) >= 23 ? "night" : "day";
 export const roomId = state => state.car.inside ? "L03" : state.room;
-export const drive = (state, id) => route(places[state.place].address, places[id].address);
+export const drive = (state, id) => route(places[state.place].address, places[id].address, atlasEdges);
 export const presentable = (state, id) => {
   const status = state.evidence[id]?.status;
   return status === "registered" || status === "reviewed";
@@ -32,6 +33,7 @@ export function initial() {
       { from: "P27", text: "Заедь как-нибудь. Хлеб остынет.", minute: 440 },
       { from: "P02", text: "Ты сейчас где? Перезвони, когда сможешь.", minute: 440 },
     ],
+    phone: { readBefore: {}, calls: [] },
     log: [{ minute: 440, text: "9 ноября. Утро дома." }],
   };
 }
@@ -301,6 +303,7 @@ export function act(previous, action) {
         if (!state.known.includes(person)) state.known.push(person);
       }
       state.seen[id] = { minute: state.minute, choice: action.choice, remote: Boolean(action.remote) };
+      if (id === "S01") state.phone.calls.push({ id: "P02", minute: state.minute, result: "incoming" });
       applyEffects(state, choice.effects);
       const next = choice.effects.find(effect => /^(module|view):/.test(effect))?.split(":")[1];
       return output(state, scene.label + " · " + choice.label, next);
@@ -321,11 +324,18 @@ export function act(previous, action) {
       }
       return output(state, contact[0] + ".");
     }
-    case "call":
+    case "phoneRead":
+      if (!state.messages.some(message => message.from === id)) return output(state, "");
+      state.phone.readBefore[id] = state.messages.length;
+      return output(state, "");
+    case "call": {
       if (!state.known.includes(id) || id === "P01") throw Error("Контакт пока неизвестен");
+      const connected = speakerAvailable(state, id);
       advance(state, 5);
-      state.messages.push({ from: id, text: speakerAvailable(state, id) ? "Связь зарегистрирована. Для материалов используйте согласованный запрос." : "Абонент вне смены. Сообщение оставлено.", minute: state.minute });
+      state.phone.calls.push({ id, minute: state.minute, result: connected ? "connected" : "missed" });
+      state.messages.push({ from: id, text: connected ? "Связь зарегистрирована. Для материалов используйте согласованный запрос." : "Абонент вне смены. Сообщение оставлено.", minute: state.minute });
       return output(state, "Связь: " + people[id].name);
+    }
     case "read":
       if (!has(state.evidence, id)) throw Error("Материал ещё не получен");
       if (state.evidence[id].status === "registered") state.evidence[id].status = "reviewed";
@@ -436,5 +446,12 @@ export function restore(raw) {
     ![...state.known, ...state.team].every(key => has(people, key)) ||
     !state.marks.every(key => has(places, key)) ||
     (state.decision && !has(outcomes, state.decision.id))) throw Error("Сохранение повреждено");
+  state.phone ??= { readBefore: {}, calls: [] };
+  if (!state.phone.readBefore || typeof state.phone.readBefore !== "object" ||
+    Object.entries(state.phone.readBefore).some(([id, value]) => !id || !Number.isSafeInteger(value) || value < 0 || value > state.messages.length) ||
+    !Array.isArray(state.phone.calls) || state.phone.calls.some(call => !call || !has(people, call.id) ||
+      !Number.isSafeInteger(call.minute) || !["incoming", "connected", "missed"].includes(call.result))) {
+    throw Error("Сохранение телефона повреждено");
+  }
   return state;
 }

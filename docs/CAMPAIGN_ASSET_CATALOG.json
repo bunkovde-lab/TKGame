@@ -520,6 +520,104 @@
       "height": 1080,
       "description": "Резерв под декоративную фактуру оболочки вне интерфейсных элементов."
     },
+    "UI_handset_frame": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/frame.webp",
+      "width": 880,
+      "height": 1600,
+      "description": "RGBA, фронтальная рамка смартфона. Окно экрана x48, y44, w784, h1512 полностью прозрачное. Скругления окна 10% / 5%."
+    },
+    "BG_handset_wallpaper": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/wallpaper.webp",
+      "width": 784,
+      "height": 1512,
+      "description": "Тёмные малоконтрастные обои, весь экран, без элементов ОС, цифр или букв."
+    },
+    "UI_handset_app_messages": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/messages.webp",
+      "width": 192,
+      "height": 192,
+      "description": "Сообщения · RGBA, скруглённая плитка с пиктограммой без подписи."
+    },
+    "UI_handset_app_contacts": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/contacts.webp",
+      "width": 192,
+      "height": 192,
+      "description": "Контакты · RGBA, скруглённая плитка с пиктограммой без подписи."
+    },
+    "UI_handset_app_requests": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/requests.webp",
+      "width": 192,
+      "height": 192,
+      "description": "Запросы · RGBA, скруглённая плитка с пиктограммой без подписи."
+    },
+    "UI_handset_app_calls": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/calls.webp",
+      "width": 192,
+      "height": 192,
+      "description": "Вызовы · RGBA, скруглённая плитка с пиктограммой без подписи."
+    },
+    "UI_handset_app_map": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/handset/map.webp",
+      "width": 192,
+      "height": 192,
+      "description": "Карта · RGBA, скруглённая плитка с пиктограммой без подписи."
+    },
+    "UI_shell_header": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/shell/shell_header.webp",
+      "width": 2048,
+      "height": 160,
+      "description": "Верхняя строка, угольный металл, мягкая подсветка. RGBA, без текста и рамок кнопок."
+    },
+    "UI_shell_sidebar": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/shell/shell_sidebar.webp",
+      "width": 288,
+      "height": 1536,
+      "description": "Левая панель, низкоконтрастная городская фактура ближе к нижней части. RGBA, без текста и рамок кнопок."
+    },
+    "UI_shell_footer": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/shell/shell_footer.webp",
+      "width": 2048,
+      "height": 220,
+      "description": "Нижняя панель, спокойная матовая фактура. RGBA, без текста и рамок кнопок."
+    },
+    "UI_sheet_header": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/shell/sheet_header.webp",
+      "width": 1440,
+      "height": 220,
+      "description": "Верх диалогов и настроек, матовая сталь и приглушённая латунь. RGBA, без текста и рамок кнопок."
+    },
+    "BG_menu_case": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/menus/case.webp",
+      "width": 1600,
+      "height": 440,
+      "description": "Дело и прокурорская проверка · атмосферная панорама для верхней части экрана."
+    },
+    "BG_menu_files": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/menus/files.webp",
+      "width": 1600,
+      "height": 440,
+      "description": "Доска, улики, архив и журнал · атмосферная панорама для верхней части экрана."
+    },
+    "BG_menu_workspace": {
+      "pack": "11-bravenport-interface",
+      "path": "assets/campaign/interface/menus/workspace.webp",
+      "width": 1600,
+      "height": 440,
+      "description": "Локация, команда и экспертизы · атмосферная панорама для верхней части экрана."
+    },
     "BG_L01a_day": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l01a/bg_day.webp",

@@ -4,10 +4,12 @@ import { places, people, rooms, venueLabel } from "./campaign-world.mjs";
 import { actions, evidence, jobs, modules, outcomes, packages, quests, scenes } from "./campaign-data.mjs";
 import {
   act, day, drive, evaluation, hypotheses, initial, meets, moduleAvailable, openPlace, presentable,
-  restore, roomId, sceneListed, sceneStatus, speakerAvailable, time, visiblePlace,
+  restore, roomId, sceneListed, sceneStatus, time, visiblePlace,
 } from "./campaign-engine.mjs";
 import { asset, escape as esc, image, loadAssets } from "./campaign-assets.mjs";
 import { cityMap } from "./campaign-map.mjs";
+import { cityDistance } from "./campaign-atlas.mjs";
+import { handsetView, pendingCall, unreadCount } from "./campaign-phone.mjs";
 import { sceneArt } from "./campaign-scene.mjs";
 
 const $ = id => document.getElementById(id);
@@ -17,6 +19,8 @@ const viewIcons = { map: "map", scene: "door", case: "folder", team: "users", co
 const relationLabels = { supports: "Поддерживает", contradicts: "Противоречит", context: "Общий контекст" };
 const statusLabels = { registered: "Зарегистрировано", reviewed: "Изучено", restricted: "Личный материал", inadmissible: "Исключено" };
 const choiceLabels = { lena: "Насильственная смерть и проверяемые контакты", iris: "Исключить Ноа по убийству, продолжить проверку", nora: "Назначить пересмотр обстоятельств" };
+const menuArt = { scene: "workspace", case: "case", team: "workspace", archive: "files",
+  evidence: "files", board: "files", packages: "case", lab: "workspace", journal: "files" };
 const personalLabels = { distance: "Дистанция", friends: "Дружба", mutual: "Осторожная попытка после дела" };
 const named = id => people[id]?.name || "Дежурный канал";
 const clock = minute => `День ${day({ minute })} · ${time({ minute })}`;
@@ -31,6 +35,7 @@ const ambiance = new Audio();
 ambiance.loop = true;
 ambiance.volume = .23;
 const modal = $("modal");
+const handset = $("handset");
 let state = initial();
 let view = "map";
 let selected = "home";
@@ -38,7 +43,8 @@ let query = "";
 let zoom = 1;
 let center = null;
 let showRoute = true;
-let phoneTab = "messages";
+let phonePages = [{ app: "home" }];
+let mapRatio = 1.33;
 let currentModule = null;
 let drag = null;
 let dragged = false;
@@ -64,6 +70,7 @@ function update(action, renderNow = true) {
   } catch (error) {
     setNotice(error.message);
     if (modal.open && $("modal-error")) $("modal-error").textContent = error.message;
+    else if (handset.open && handset.querySelector(".phone-error")) handset.querySelector(".phone-error").textContent = error.message;
     return null;
   }
 }
@@ -76,54 +83,87 @@ function portrait(id) {
 }
 
 function viewBox() {
-  const p = center || places[selected].address;
-  const width = MW / zoom, height = MH / zoom;
+  const p = center || { x: MW / 2, y: MH / 2 };
+  const width = Math.min(MW, MH * mapRatio) / zoom;
+  const height = width / mapRatio;
   return [Math.max(0, Math.min(MW - width, p.x - width / 2)),
     Math.max(0, Math.min(MH - height, p.y - height / 2)), width, height];
+}
+const kilometers = units => new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format(units * cityDistance) + " км";
+const routeLength = trip => trip.points.slice(1).reduce((length, point, index) =>
+  length + Math.hypot(point.x - trip.points[index].x, point.y - trip.points[index].y), 0);
+const placeContacts = { b0: "P02", bakery: "P27", help: "P26", program: "P08", contracts: "P11", press: "P24",
+  kevin: "P20", tess: "P21", robert: "P22", lawyer: "P30", prosecutor: "P16" };
+const normalizeAddress = value => value.toLocaleLowerCase("ru").replaceAll("ё", "е").replace(/[^а-яa-z0-9]+/g, " ").trim();
+function matchPlace(place, query) {
+  const person = placeContacts[place.id];
+  const contact = state.known.includes(person) ? named(person) : "";
+  const haystack = normalizeAddress([place.name, place.district, venueLabel(place), contact].join(" "));
+  return normalizeAddress(query).split(" ").every(part => haystack.includes(part));
+}
+
+function syncMap() {
+  const svg = $("screen").querySelector(".map");
+  if (!svg) return;
+  const { width, height } = svg.getBoundingClientRect();
+  if (!width || !height) return;
+  mapRatio = width / height;
+  const box = viewBox();
+  const unit = box[2] / width;
+  svg.setAttribute("viewBox", box.join(" "));
+  svg.querySelectorAll("[data-map-point]").forEach(pin => {
+    pin.setAttribute("transform", `translate(${pin.dataset.mapPoint}) scale(${unit}) translate(0 ${pin.dataset.mapOffset})`);
+  });
+  const scale = [500, 200, 100, 50, 20, 10].find(length => length / unit <= 105) || 10;
+  const bar = $("map-scale");
+  bar.style.setProperty("--scale-width", scale / unit + "px");
+  bar.textContent = kilometers(scale);
 }
 
 function mapView() {
   const target = places[selected];
   const visible = Object.values(places).filter(place => visiblePlace(state, place));
   const term = query.toLocaleLowerCase("ru").trim();
-  const matches = term ? visible.filter(place =>
-    (place.name + " " + place.district + " " + venueLabel(place)).toLocaleLowerCase("ru").includes(term)) :
+  const matches = term ? visible.filter(place => matchPlace(place, term)) :
     [...visible].sort((a, b) => Number(b.id === selected) - Number(a.id === selected) ||
       Number(b.id === "harbor") - Number(a.id === "harbor"));
+  const shortlist = new Map(visible.map(place => [place.id, drive(state, place.id)]));
   const preview = image("BG_" + target.rooms[0] + "_preview", "", "place-preview-image");
   const status = target.privateAddress ? "По записи" : openPlace(state, target) ? "Доступно" : "Закрыто";
-  const trip = drive(state, target.id);
+  const trip = shortlist.get(target.id);
   const isHere = target.id === state.place;
   const primary = state.car.inside && !isHere ? button("Поехать", "travel", target.id, 'class="primary"') :
     button(isHere ? "К локации" : "К автомобилю", "view", "scene", 'class="primary"');
-  const contact = { b0: "P02", bakery: "P27", help: "P26", program: "P08", contracts: "P11", press: "P24",
-    kevin: "P20", tess: "P21", robert: "P22", lawyer: "P30", prosecutor: "P16" }[target.id];
+  const contact = placeContacts[target.id];
   return `<div class="map-layout">
     <section class="search-pane">
       <h1>Карта города</h1>
       <form class="searchbox" id="search-form">${gameIcon("search")}
         <input id="search" aria-label="Поиск адреса" placeholder="Адрес, район или место" value="${esc(query)}">
-        <button>Найти</button>
+        <button>Найти</button>${query ? button("×", "clear-search", "", 'aria-label="Очистить поиск"') : ""}
       </form>
       <div class="eyebrow">${term ? "Результаты поиска (" + matches.length + ")" : "Места и встречи"}</div>
       <div class="results">${matches.map(place => `<button class="search-result ${place.id === selected ? "selected" : ""}" data-action="select" data-id="${place.id}">
         ${gameIcon(place.icon)}<span><strong>${esc(place.name)}</strong><small>${esc(venueLabel(place))}</small></span>
-        <small>${drive(state, place.id).minutes} мин</small></button>`).join("") || '<p class="muted">Мест по этому запросу нет.</p>'}</div>
+        <small>${shortlist.get(place.id).minutes} мин</small></button>`).join("") || '<p class="muted">Мест по этому запросу нет.</p>'}</div>
     </section>
     <section class="map-pane" aria-label="Навигатор">
-      ${cityMap(state, target, viewBox(), zoom, filters, showRoute)}
-      <div class="map-compass" aria-hidden="true">С<br>▲</div>
-      <div class="map-tools">${button("+", "zoom", "in", 'aria-label="Приблизить"')}${button("−", "zoom", "out", 'aria-label="Отдалить"')}${button("Моё положение", "locate")}</div>
-      <div class="map-filters">${[["home", "Дом"], ["social", "Заведения"], ["public", "Учреждения"], ["marks", "Отметки"]].map(([id, label]) =>
-        button(label, "filter", id, `aria-pressed="${filters.has(id)}"`)).join("")}</div>
-      <span class="map-caption">Брейвенпорт</span>
+      ${cityMap(state, target, viewBox(), 1, zoom, filters, trip, showRoute)}
+      <div class="map-controls">
+        <div class="map-filters">${[["home", "Дом"], ["social", "Заведения"], ["public", "Учреждения"], ["marks", "Отметки"]].map(([id, label]) =>
+          button(label, "filter", id, `aria-pressed="${filters.has(id)}"`)).join("")}</div>
+        <div class="map-tools">${button("+", "zoom", "in", 'aria-label="Приблизить"')}${button("−", "zoom", "out", 'aria-label="Отдалить"')}${button("⌖", "locate", "", 'aria-label="Моё положение" title="Моё положение"')}</div>
+      </div>
+      <div class="map-compass" aria-label="Север"><span>С</span><i aria-hidden="true"></i></div>
+      ${showRoute && trip.minutes ? `<div class="route-summary">${gameIcon("car")}<div><strong>${trip.minutes} мин</strong><small>${kilometers(routeLength(trip))} · на автомобиле</small></div></div>` : ""}
+      <div id="map-scale" class="map-scale" aria-hidden="true"></div>
     </section>
     <aside class="destination stack">
-      <div class="destination-preview">${gameIcon(target.icon)}${preview}</div>
+      <div class="destination-preview">${gameIcon(target.icon)}${preview}${target.id === "harbor" ? '<span class="place-category">По делу</span>' : ""}</div>
       <div class="destination-title">${gameIcon(target.icon)}<div><h2>${esc(target.name)}</h2><p>${esc(venueLabel(target))}</p></div></div>
       <div class="detail-row">${gameIcon("map")}<span>Район</span><strong>${esc(target.district)}</strong></div>
-      <div class="detail-row">${gameIcon("car")}<span>Время в пути</span><strong>${trip.minutes} мин</strong></div>
-      <div class="detail-row">${gameIcon("clock")}<span>Доступ</span><strong>${status}</strong></div>
+      <div class="detail-row">${gameIcon("car")}<span>Время в пути</span><strong>${trip.minutes ? trip.minutes + " мин · " + kilometers(routeLength(trip)) : "Вы здесь"}</strong></div>
+      <div class="detail-row">${gameIcon("clock")}<span>Доступ</span><strong class="venue-status ${openPlace(state, target) ? "is-open" : ""}">${status}</strong></div>
       <div class="destination-actions">${primary}${contact && state.known.includes(contact) ? button("Позвонить", "call", contact) : ""}
       ${button(state.marks.includes(target.id) ? "Снять отметку" : "Отметить", "mark", target.id)}
       ${button(showRoute ? "Скрыть маршрут" : "Построить маршрут", "route")}</div>
@@ -259,24 +299,23 @@ function packagesView() {
       ${state.violations.length ? `<p>Записи о нарушениях: ${state.violations.length}. ${state.flags.disclosed ? "Переданы прокурору." : "Требуют раскрытия."}</p>` : ""}`)}`;
 }
 
-function phoneView() {
-  const messages = [...state.messages].sort((a, b) => b.minute - a.minute);
-  const available = Object.entries(actions).filter(([id, [, need, effects]]) =>
-    id !== "comparison" && meets(state, need) && !effects.some(effect =>
-      effect.startsWith("flag:") && state.flags[effect.slice(5)] || effect.startsWith("job:") && state.jobs[effect.slice(4)]) &&
-    !(id === "invitation" && state.flags.inviteDeclined));
-  const requests = available.map(([id, [label]]) => button(label, "contact", id)).join("");
-  const peopleList = state.known.filter(id => id !== "P01" && !["P03", "P04", "P05", "P06", "P07"].includes(id));
-  const items = phoneTab === "contacts" ? peopleList.map(id => `<div class="contact-row">${portrait(id)}
-    <div><strong>${esc(named(id))}</strong><small>${esc(people[id].role)} · ${speakerAvailable(state, id) ? "На связи" : "Вне смены"}</small></div>
-    ${button("Позвонить", "call", id)}</div>`).join("") :
-    phoneTab === "requests" ? (requests || "<p>Новых запросов пока нет.</p>") : messages.map(message =>
-      `<article class="message"><small>${clock(message.minute)}</small><strong>${esc(named(message.from))}</strong><p>${esc(message.text)}</p></article>`).join("");
-  return `<h1>Телефон</h1><section class="panel phone-wide stack">
-    <div class="campaign-toolbar">${[["messages", "Сообщения"], ["contacts", "Контакты"], ["requests", "Запросы и встречи"]].map(([id, label]) =>
-      button(label, "phone-tab", id, `aria-pressed="${phoneTab === id}"`)).join("")}</div>
-    ${!state.seen.S01 && !state.flags.briefed ? button("Ответить Виктории", "dialogue", "S01", 'class="primary"') : ""}
-    ${items}</section>`;
+function renderHandset() {
+  const page = phonePages.at(-1);
+  const old = handset.querySelector(".phone-content");
+  const scroll = old?.dataset.phonePage === page.app && old.dataset.phoneId === (page.id || "") ? old.scrollTop : null;
+  handset.innerHTML = handsetView(state, page);
+  const content = handset.querySelector(".phone-content");
+  if (scroll !== null) content.scrollTop = scroll;
+  else if (page.app === "thread") content.scrollTop = content.scrollHeight;
+}
+
+function openHandset(page, reset = false) {
+  const home = { app: "home" };
+  if (!handset.open || reset) phonePages = [home];
+  if (page && page.app !== "home") phonePages.push(page);
+  renderHandset();
+  if (!handset.open) handset.showModal();
+  else handset.querySelector(".phone-back, .phone-dismiss")?.focus();
 }
 
 function teamView() {
@@ -311,8 +350,7 @@ function journalView() {
       `<p><small>${clock(entry.minute)}</small> · ${esc(entry.text)}</p>`).join("")}</section>`;
 }
 
-const views = { map: mapView, scene: sceneView, case: questView, team: teamView, phone: phoneView,
-  contacts: phoneView, archive: () => evidenceView(true), evidence: evidenceView, board: boardView,
+const views = { map: mapView, scene: sceneView, case: questView, team: teamView, archive: () => evidenceView(true), evidence: evidenceView, board: boardView,
   packages: packagesView, lab: labView, journal: journalView };
 
 function updateAmbiance() {
@@ -333,6 +371,15 @@ function playSignal(key) {
   signal.play().catch(() => {});
 }
 
+function renderPhoneBadge() {
+  const badge = document.querySelector('.quick [data-view="phone"]');
+  const unread = unreadCount(state);
+  badge.dataset.unread = unread ? String(Math.min(unread, 99)) : "";
+  if (unread) badge.setAttribute("aria-describedby", "phone-unread-label");
+  else badge.removeAttribute("aria-describedby");
+  $("phone-unread-label").textContent = unread ? "Непрочитанных сообщений: " + unread : "";
+}
+
 function render() {
   updateAmbiance();
   $("clock").innerHTML = gameIcon("clock") + `<span>День ${day(state)} <strong>${time(state)}</strong></span>`;
@@ -347,16 +394,25 @@ function render() {
   $("crewstrip").innerHTML = state.team.map(id => `<button class="crew-card" data-view="team">${portrait(id)}
     <span><strong>${esc(named(id))}</strong><small>${esc(people[id].role)}</small></span></button>`).join("");
   const notice = $("notice-link");
-  notice.hidden = Boolean(state.seen.S01 || state.flags.briefed);
-  $("screen").classList.toggle("map-screen", view === "map");
-  $("screen").innerHTML = views[view]();
+  notice.hidden = !pendingCall(state);
+  renderPhoneBadge();
+  const screen = $("screen");
+  screen.classList.toggle("map-screen", view === "map");
+  screen.dataset.screen = view;
+  const previousScroll = screen.dataset.rendered === view ? screen.scrollTop : 0;
+  screen.innerHTML = view === "map" ? mapView() :
+    `<div class="game-screen"><span class="menu-art" aria-hidden="true">${image("BG_menu_" + menuArt[view])}</span>${views[view]()}</div>`;
+  screen.dataset.rendered = view;
+  screen.scrollTop = previousScroll;
+  syncMap();
+  if (handset.open) renderHandset();
   for (const item of document.querySelectorAll("[data-view]")) {
     item.setAttribute("aria-current", String(item.dataset.view === view));
   }
 }
 
 function openModal(title, content, eyebrow = "") {
-  modal.innerHTML = `<div class="dialog-head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
+  modal.innerHTML = `<span class="dialog-art" aria-hidden="true">${image("UI_sheet_header")}</span><div class="dialog-head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ""}
     <h2 id="modal-title">${esc(title)}</h2></div>${button("Закрыть", "close")}</div>
     <div class="dialog-content">${content}<p id="modal-error" role="status"></p></div>`;
   if (!modal.open) modal.showModal();
@@ -396,16 +452,19 @@ function readEvidence(id) {
 }
 
 function setView(id) {
+  if (id === "phone" || id === "contacts") return openHandset({ app: id === "phone" ? "home" : "contacts" }, true);
   if (!views[id]) return;
   view = id;
-  if (id === "contacts") phoneTab = "contacts";
   render();
 }
 
 function selectPlace(id, clear = false) {
   if (!places[id] || !visiblePlace(state, places[id])) return;
   selected = id;
-  center = null;
+  const [x, y, width, height] = viewBox();
+  const point = places[id].address;
+  if (zoom > 1 || point.x < x + width * .12 || point.x > x + width * .88 ||
+      point.y < y + height * .12 || point.y > y + height * .88) center = point;
   if (clear) query = "";
   view = "map";
   render();
@@ -420,10 +479,9 @@ document.addEventListener("click", event => {
     case "view": return setView(id);
     case "select": return selectPlace(id);
     case "show-place": return selectPlace(id, true);
-    case "locate": return selectPlace(state.place, true);
-    case "zoom":
-      zoom = Math.min(6, Math.max(1, zoom * (id === "in" ? 1.5 : 1 / 1.5)));
-      return render();
+    case "locate": center = places[state.place].address; return selectPlace(state.place, true);
+    case "clear-search": query = ""; return render();
+    case "zoom": return zoomMap(id === "in" ? 1.45 : 1 / 1.45);
     case "filter":
       if (filters.has(id)) filters.delete(id); else filters.add(id);
       return render();
@@ -435,8 +493,30 @@ document.addEventListener("click", event => {
         render();
       }
       return;
-    case "requests": phoneTab = "requests"; return setView("phone");
-    case "phone-tab": phoneTab = id; return render();
+    case "requests": return openHandset({ app: "requests" }, true);
+    case "phone-open": return openHandset({ app: id });
+    case "phone-person": return openHandset({ app: "person", id });
+    case "phone-thread":
+      update({ type: "phoneRead", id }, false);
+      openHandset({ app: "thread", id });
+      return renderPhoneBadge();
+    case "phone-incoming":
+      return pendingCall(state) && openHandset({ app: "incoming", id: "P02" });
+    case "phone-answer":
+      if (pendingCall(state)) showDialogue("S01");
+      return;
+    case "phone-home":
+      phonePages = [{ app: "home" }];
+      return renderHandset();
+    case "phone-back":
+      if (phonePages.length > 1) phonePages.pop();
+      renderHandset();
+      handset.querySelector(".phone-back, .phone-dismiss")?.focus();
+      return;
+    case "phone-close": handset.close(); return;
+    case "phone-map":
+      handset.close();
+      return setView("map");
     case "module": currentModule = id; return render();
     case "solve": return update({ type: "solve", id });
     case "expert": return update({ type: "solve", id, expert: true });
@@ -452,6 +532,10 @@ document.addEventListener("click", event => {
       const [scene, index] = id.split(":");
       if (update({ type: "scene", id: scene, choice: Number(index), remote: action === "choose-remote" })) {
         if (scene === "S02") { selected = "harbor"; center = null; }
+        if (scene === "S01" && handset.open) {
+          phonePages = [{ app: "home" }, { app: "calls" }];
+          renderHandset();
+        }
         const current = scenes[scene];
         const speaker = ["S16", "S36"].includes(scene) && current.cast[1] ? current.cast[1] : current.cast[0];
         openModal(current.label, `<div class="dialog-speaker">${portrait(speaker)}
@@ -491,7 +575,8 @@ document.addEventListener("click", event => {
       modal.close();
       state = initial();
       view = "map"; selected = "home"; center = null; query = ""; zoom = 1; currentModule = null;
-      phoneTab = "messages";
+      phonePages = [{ app: "home" }];
+      if (handset.open) handset.close();
       setNotice("Новый день. Виктория ждёт ответа.");
       return render();
     case "save":
@@ -507,8 +592,9 @@ document.addEventListener("click", event => {
       } catch { setNotice("Нет совместимого сохранения кампании."); }
       return;
     case "call":
-      if (id === "P02" && !state.seen.S01 && !state.flags.briefed) return showDialogue("S01");
-      return update({ type: "call", id });
+      if (id === "P02" && pendingCall(state)) return openHandset({ app: "incoming", id });
+      if (update({ type: "call", id })) return openHandset({ app: "result", id, result: state.phone.calls.at(-1).result });
+      return;
     default: return update({ type: action, id });
   }
 });
@@ -519,7 +605,7 @@ document.addEventListener("submit", event => {
     query = $("search").value;
     const text = query.toLocaleLowerCase("ru").trim();
     const hit = text && Object.values(places).find(place => visiblePlace(state, place) &&
-      (place.name + " " + place.district + " " + venueLabel(place)).toLocaleLowerCase("ru").includes(text));
+      matchPlace(place, text));
     if (hit) selectPlace(hit.id);
     else render();
   }
@@ -539,32 +625,84 @@ document.addEventListener("keydown", event => {
   if (["Enter", " "].includes(event.key) && event.target.matches("svg [role=button]")) {
     event.preventDefault();
     event.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  } else if (event.target.matches(".map")) {
+    const shifts = { ArrowLeft: [-.16, 0], ArrowRight: [.16, 0], ArrowUp: [0, -.16], ArrowDown: [0, .16] };
+    if (event.key === "+" || event.key === "-") {
+      event.preventDefault();
+      zoomMap(event.key === "+" ? 1.45 : 1 / 1.45);
+      $("screen").querySelector(".map")?.focus();
+    } else if (shifts[event.key]) {
+      event.preventDefault();
+      const [x, y, w, h] = viewBox();
+      const [dx, dy] = shifts[event.key];
+      center = { x: x + w * (.5 + dx), y: y + h * (.5 + dy) };
+      syncMap();
+    }
   }
 });
 
+function zoomMap(multiplier, anchor) {
+  const box = viewBox();
+  const next = Math.min(6, Math.max(1, zoom * multiplier));
+  if (next === zoom) return;
+  const centerX = box[0] + box[2] / 2, centerY = box[1] + box[3] / 2;
+  const factor = 1 - zoom / next;
+  center = {
+    x: centerX + (anchor ? (anchor.x - .5) * box[2] * factor : 0),
+    y: centerY + (anchor ? (anchor.y - .5) * box[3] * factor : 0),
+  };
+  zoom = next;
+  render();
+}
+
+$("screen").addEventListener("wheel", event => {
+  const svg = event.target.closest(".map");
+  if (!svg) return;
+  event.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  zoomMap(Math.exp(-Math.max(-145, Math.min(145, event.deltaY)) / 350), {
+    x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height,
+  });
+}, { passive: false });
+
 document.addEventListener("pointerdown", event => {
   const map = event.target.closest(".map");
-  if (!map || event.button !== 0) return;
+  if (!map || event.button !== 0 || drag) return;
   const box = map.viewBox.baseVal;
   const rect = map.getBoundingClientRect();
-  drag = { map, x: event.clientX, y: event.clientY, center: { x: box.x + box.width / 2, y: box.y + box.height / 2 },
-    scale: Math.max(box.width / rect.width, box.height / rect.height) };
+  drag = { map, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+    center: { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    scale: box.width / rect.width };
 });
 document.addEventListener("pointermove", event => {
-  if (!drag) return;
+  if (!drag || event.pointerId !== drag.pointer) return;
   const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
   if (!dragged && Math.hypot(dx, dy) < 5) return;
+  if (!dragged) drag.map.setPointerCapture?.(event.pointerId);
   dragged = true;
   center = { x: drag.center.x - dx * drag.scale, y: drag.center.y - dy * drag.scale };
-  drag.map.setAttribute("viewBox", viewBox().join(" "));
+  syncMap();
 });
-for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, () => {
+for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, event => {
+  if (!drag || event.pointerId !== drag.pointer) return;
   drag = null;
   if (dragged) setTimeout(() => { dragged = false; }, 0);
 });
+new ResizeObserver(syncMap).observe($("screen"));
+handset.addEventListener("close", () => {
+  if (document.activeElement === document.body) document.querySelector('.quick [data-view="phone"]')?.focus();
+});
+
 document.addEventListener("error", event => {
   if (event.target.matches?.("[data-art]")) event.target.remove();
 }, true);
+
+function renderShellArt() {
+  for (const [className, key] of [["hud-art", "UI_shell_header"], ["rail-art", "UI_shell_sidebar"], ["dock-art", "UI_shell_footer"]]) {
+    const node = document.querySelector("." + className);
+    node.innerHTML = image(key);
+  }
+}
 
 function renderNavIcons() {
   for (const element of document.querySelectorAll("nav [data-view]")) {
@@ -575,6 +713,7 @@ function renderNavIcons() {
 renderNavIcons();
 render();
 loadAssets().then(() => {
+  renderShellArt();
   renderNavIcons();
   if (!modal.open && !drag && !document.activeElement?.matches("#search, select, input")) render();
 });

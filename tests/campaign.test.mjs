@@ -172,3 +172,17 @@ test("invalid choices are transactional and expert drafts survive reload", () =>
   assert.throws(() => run(state, "selectEvidence", { id: "lena", evidence: "E36" }));
   assert.equal(state.selection.lena.length, 0);
 });
+
+test("phone data migrates and keeps the result and time of calls", () => {
+  const old = initial();
+  delete old.phone;
+  let state = restore(JSON.stringify(old));
+  state = run(state, "phoneRead", { id: "P27" });
+  assert.equal(state.phone.readBefore.P27, 3);
+  state = run(state, "call", { id: "P27" });
+  assert.equal(state.phone.calls[0].result, "connected");
+  assert.equal(state.phone.calls[0].minute, 445);
+  state = run(state, "scene", { id: "S01", choice: 0 });
+  assert.equal(state.phone.calls[1].result, "incoming");
+  assert.deepEqual(restore(JSON.stringify(state)), state);
+});
