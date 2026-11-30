@@ -1,4 +1,39 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Отдел 13 — Sandbox</title><link rel="stylesheet" href="./style.css"></head><body>
-<header class="hud"><div class="brand"><strong>ОТДЕЛ 13</strong><small>ГРЕЙВУД · ENGINE 0.03</small></div><div class="hud-cell" id="clock"></div><div class="hud-cell fatigue-cell"><span>Усталость <b id="fatigue"></b></span><progress id="fatiguebar" max="100" value="0"></progress></div><div class="hud-cell optional"><span>Стресс</span><small>Не моделируется</small></div><div class="hud-cell optional"><span>Текущее дело</span><small>Свободный режим</small></div><div class="hud-cell location-hud" id="place"></div><div class="save-tools"><button id="save">Сохранить</button><button id="load">Загрузить</button></div></header>
-<div class="workspace"><nav id="nav" aria-label="Экраны"><button data-view="map">Карта</button><button data-view="scene">Локация</button><button data-view="case">Дело</button><button data-view="contacts">Контакты</button><button data-view="archive">Архив</button><button data-view="debug">Отладка</button></nav><main id="screen"></main></div>
-<footer class="bottom"><section class="crew"><div class="eyebrow">Оперативная группа <span id="crewcount"></span></div><div id="crewstrip"></div></section><section class="notification"><div class="eyebrow">Журнал связи</div><span id="notice" role="status">Техническая демонстрация. Все адреса вымышлены.</span></section><nav class="quick" aria-label="Инструменты"><button data-view="phone">Телефон</button><button data-view="board">Доска</button><button data-view="evidence">Улики</button><button data-view="team">Команда</button><button data-view="journal">Журнал</button><button id="wait">+30 мин</button></nav></footer><script type="module" src="./app.mjs"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17191a">
+  <title>Детектив · Ни одна не исчезла</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./campaign.css">
+</head>
+<body>
+  <header class="hud">
+    <div class="brand"><strong>ДЕТЕКТИВ</strong><small>БРЕЙВЕНПОРТ</small></div>
+    <div class="hud-cell" id="clock"></div>
+    <div class="hud-cell fatigue-cell"><span>Усталость <b id="fatigue"></b></span><progress id="fatiguebar" max="100" value="0"></progress></div>
+    <div class="hud-cell stress-cell"><span>Стресс <b id="stress"></b></span><progress id="stressbar" max="100" value="0"></progress></div>
+    <div class="hud-cell" id="budget"></div>
+    <div class="hud-cell case-hud"><small>Текущее дело</small><button class="title-button" data-view="case">Ни одна не исчезла</button></div>
+    <div class="save-tools"><button data-action="save">Сохранить</button><button data-action="load">Загрузить</button><button data-action="settings" aria-label="Настройки">⚙</button></div>
+  </header>
+  <div class="workspace">
+    <nav id="nav" aria-label="Экраны">
+      <button data-view="map">Карта города</button><button data-view="scene">Локация</button><button data-view="case">Дело</button>
+      <button data-view="team">Команда</button><button data-view="contacts">Контакты</button><button data-view="archive">Архив</button>
+    </nav>
+    <main id="screen"></main>
+  </div>
+  <footer class="bottom">
+    <section class="crew"><div class="eyebrow">Оперативная группа <span id="crewcount"></span></div><div id="crewstrip"></div></section>
+    <section class="notification"><div class="eyebrow">Связь</div><button id="notice-link" data-action="dialogue" data-id="S01">Виктория Рид · Ответить</button><span id="notice" role="status" aria-live="polite"></span></section>
+    <nav class="quick" aria-label="Инструменты">
+      <button data-view="phone">Телефон</button><button data-view="board">Доска</button><button data-view="evidence">Улики</button>
+      <button data-view="lab">Экспертизы</button><button data-view="journal">Журнал</button><button id="wait" data-action="wait-menu">Ждать</button>
+    </nav>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <script type="module" src="./campaign-app.mjs"></script>
+</body>
+</html>

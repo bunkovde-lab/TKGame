@@ -1,0 +1,3526 @@
+{
+  "campaign": "01",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "map": [
+    1800,
+    1100
+  ],
+  "roomCameras": {
+    "L01a": {
+      "cameraId": "L01a.cam1",
+      "label": "Дом Алекса · прихожая",
+      "actorSlots": {
+        "P27": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L01b": {
+      "cameraId": "L01b.cam1",
+      "label": "Дом Алекса · кухня",
+      "actorSlots": {
+        "P27": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P02": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L01c": {
+      "cameraId": "L01c.cam1",
+      "label": "Дом Алекса · спальня",
+      "actorSlots": {
+        "P27": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L02": {
+      "cameraId": "L02.cam1",
+      "label": "Квартира Виктории",
+      "actorSlots": {
+        "P02": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L03": {
+      "cameraId": "L03.cam1",
+      "label": "Служебный автомобиль",
+      "actorSlots": {
+        "P02": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L04a": {
+      "cameraId": "L04a.cam1",
+      "label": "Штаб · вестибюль",
+      "actorSlots": {
+        "P17": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P32": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L04b": {
+      "cameraId": "L04b.cam1",
+      "label": "Штаб · кабинет Эллиса",
+      "actorSlots": {
+        "P12": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L04c": {
+      "cameraId": "L04c.cam1",
+      "label": "Штаб · коридор",
+      "actorSlots": {}
+    },
+    "L04d": {
+      "cameraId": "L04d.cam1",
+      "label": "Штаб · гараж",
+      "actorSlots": {}
+    },
+    "L04e": {
+      "cameraId": "L04e.cam1",
+      "label": "Штаб · комната отдыха",
+      "actorSlots": {}
+    },
+    "L05": {
+      "cameraId": "L05.cam1",
+      "label": "Штаб · рабочая комната",
+      "actorSlots": {
+        "P12": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P02": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        },
+        "P13": {
+          "x": 1300,
+          "y": 370,
+          "w": 145,
+          "h": 420,
+          "z": 52
+        },
+        "P18": {
+          "x": 1470,
+          "y": 360,
+          "w": 145,
+          "h": 420,
+          "z": 53
+        }
+      }
+    },
+    "L06": {
+      "cameraId": "L06.cam1",
+      "label": "Штаб · архив",
+      "actorSlots": {
+        "P19": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L06b": {
+      "cameraId": "L06b.cam1",
+      "label": "Штаб · хранилище улик",
+      "actorSlots": {}
+    },
+    "L07": {
+      "cameraId": "L07.cam1",
+      "label": "Саут-Харбор · место обнаружения Лены",
+      "actorSlots": {
+        "P17": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P32": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L08a": {
+      "cameraId": "L08a.cam1",
+      "label": "Бюро экспертиз · медицинский зал",
+      "actorSlots": {
+        "P14": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L08b": {
+      "cameraId": "L08b.cam1",
+      "label": "Бюро экспертиз · цифровая лаборатория",
+      "actorSlots": {
+        "P15": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L09": {
+      "cameraId": "L09.cam1",
+      "label": "Квартира Кевина · гостиная",
+      "actorSlots": {
+        "P20": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P18": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L10": {
+      "cameraId": "L10.cam1",
+      "label": "Салон Тесс · приватная зона",
+      "actorSlots": {
+        "P21": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L11": {
+      "cameraId": "L11.cam1",
+      "label": "Квартира Лены",
+      "actorSlots": {}
+    },
+    "L11b": {
+      "cameraId": "L11b.cam1",
+      "label": "Квартира Роберта · кухня",
+      "actorSlots": {
+        "P22": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L12a": {
+      "cameraId": "L12a.cam1",
+      "label": "Автосервис · приёмка",
+      "actorSlots": {
+        "P10": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P25": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L13": {
+      "cameraId": "L13.cam1",
+      "label": "Прокуратура · кабинет Сары",
+      "actorSlots": {
+        "P16": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L14a": {
+      "cameraId": "L14a.cam1",
+      "label": "Штаб · комната интервью",
+      "actorSlots": {
+        "P10": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P08": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        },
+        "P31": {
+          "x": 1300,
+          "y": 370,
+          "w": 145,
+          "h": 420,
+          "z": 52
+        }
+      }
+    },
+    "L14b": {
+      "cameraId": "L14b.cam1",
+      "label": "Штаб · комната наблюдения",
+      "actorSlots": {}
+    },
+    "L15a": {
+      "cameraId": "L15a.cam1",
+      "label": "Нейтральная переговорная",
+      "actorSlots": {
+        "P30": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P06": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L16": {
+      "cameraId": "L16.cam1",
+      "label": "Центр помощи · приёмная",
+      "actorSlots": {
+        "P26": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L16b": {
+      "cameraId": "L16b.cam1",
+      "label": "Центр помощи · служебная зона",
+      "actorSlots": {
+        "P26": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L17": {
+      "cameraId": "L17.cam1",
+      "label": "«Линия гавани» · коридор",
+      "actorSlots": {}
+    },
+    "L17a": {
+      "cameraId": "L17a.cam1",
+      "label": "«Линия гавани» · кабинет Кросса",
+      "actorSlots": {
+        "P08": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L17b": {
+      "cameraId": "L17b.cam1",
+      "label": "«Линия гавани» · кабинет Вейл",
+      "actorSlots": {
+        "P09": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L18": {
+      "cameraId": "L18.cam1",
+      "label": "Отдел городских контрактов",
+      "actorSlots": {
+        "P11": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L18b": {
+      "cameraId": "L18b.cam1",
+      "label": "Отдел контрактов · зал комиссии",
+      "actorSlots": {}
+    },
+    "L19": {
+      "cameraId": "L19.cam1",
+      "label": "Редакция газеты",
+      "actorSlots": {
+        "P24": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    },
+    "L20": {
+      "cameraId": "L20.cam1",
+      "label": "Бар «Синий час»",
+      "actorSlots": {
+        "P28": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P15": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L21": {
+      "cameraId": "L21.cam1",
+      "label": "Кафе",
+      "actorSlots": {
+        "P29": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        },
+        "P02": {
+          "x": 1130,
+          "y": 380,
+          "w": 145,
+          "h": 420,
+          "z": 51
+        }
+      }
+    },
+    "L22": {
+      "cameraId": "L22.cam1",
+      "label": "Пекарня Марты",
+      "actorSlots": {
+        "P27": {
+          "x": 960,
+          "y": 390,
+          "w": 145,
+          "h": 420,
+          "z": 50
+        }
+      }
+    }
+  },
+  "assets": {
+    "BG_MAP_city": {
+      "pack": "01-map",
+      "path": "assets/campaign/map/city.webp",
+      "width": 1800,
+      "height": 1100,
+      "description": "Атлас Брейвенпорта, строго по силуэту и координатам движка. Без пинов, текста, маршрута и средств навигации."
+    },
+    "UI_noir_shell": {
+      "pack": "01-map",
+      "path": "assets/campaign/ui/noir_shell.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Резерв под декоративную фактуру оболочки вне интерфейсных элементов."
+    },
+    "BG_L01a_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · прихожая. Камера L01a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01a_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · прихожая. Камера L01a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01a_preview": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Дом Алекса · прихожая."
+    },
+    "FX_L01a_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01a.cam1."
+    },
+    "OBJ_L01a_exit": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L01a_to_l01b": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/props/to_l01b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Гостиная и кухня. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L01a_to_l01c": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/props/to_l01c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Спальня. RGBA, x/y/w/h 788/85/273/205, z 20."
+    },
+    "OBJ_L01a_keys": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01a/props/keys.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Ключи и жетон. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L01b_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · кухня. Камера L01b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01b_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · кухня. Камера L01b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L01b_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01b.cam1."
+    },
+    "OBJ_L01b_to_l01a": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/to_l01a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Прихожая. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L01b_to_l01c": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/to_l01c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Спальня. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L01b_meal": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/meal.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Позавтракать. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L01b_coffee": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/coffee.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Сварить кофе. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "OBJ_L01b_photo": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/photo.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Ящик с фотографией. RGBA, x/y/w/h 636/430/256/145, z 30."
+    },
+    "OBJ_L01b_news": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/news.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Новости города. RGBA, x/y/w/h 80/620/256/145, z 30."
+    },
+    "OBJ_L01b_bill": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01b/props/bill.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Оплатить счёт. RGBA, x/y/w/h 358/620/256/145, z 30."
+    },
+    "BG_L01c_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · спальня. Камера L01c.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L01c_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Дом Алекса · спальня. Камера L01c.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L01c_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L01c.cam1."
+    },
+    "OBJ_L01c_to_l01a": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/props/to_l01a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Прихожая. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L01c_to_l01b": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/props/to_l01b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Кухня. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L01c_sleep": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/props/sleep.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Спать 8 часов. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L01c_shower": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l01c/props/shower.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Принять душ. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L02_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Виктории. Камера L02.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L02_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Виктории. Камера L02.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L02_preview": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Квартира Виктории."
+    },
+    "FX_L02_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L02.cam1."
+    },
+    "OBJ_L02_exit": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L02_shelf": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l02/props/shelf.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Книжный стеллаж. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L03_day": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Служебный автомобиль. Камера L03.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L03_night": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Служебный автомобиль. Камера L03.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L03_foreground": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L03.cam1."
+    },
+    "OBJ_L03_exit": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L03_dashboard": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/props/dashboard.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Приборная панель. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L03_radio": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/props/radio.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Радиостанция. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "OBJ_L03_glovebox": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/props/glovebox.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Бардачок. RGBA, x/y/w/h 636/430/256/145, z 30."
+    },
+    "BG_L04a_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · вестибюль. Камера L04a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04a_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · вестибюль. Камера L04a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04a_preview": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Штаб · вестибюль."
+    },
+    "FX_L04a_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L04a.cam1."
+    },
+    "OBJ_L04a_exit": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L04a_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L04a_desk": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04a/props/desk.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Стойка дежурного. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L04b_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · кабинет Эллиса. Камера L04b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04b_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · кабинет Эллиса. Камера L04b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L04b_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L04b.cam1."
+    },
+    "OBJ_L04b_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04b/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L04b_desk": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04b/props/desk.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Стол капитана. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L04c_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · коридор. Камера L04c.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04c_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · коридор. Камера L04c.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L04c_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L04c.cam1."
+    },
+    "OBJ_L04c_to_l04a": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l04a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Вестибюль. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L04c_to_l04b": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l04b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Кабинет Эллиса. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L04c_to_l05": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l05.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Рабочая комната. RGBA, x/y/w/h 788/85/273/205, z 20."
+    },
+    "OBJ_L04c_to_l06": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l06.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Архив. RGBA, x/y/w/h 1153/85/273/205, z 20."
+    },
+    "OBJ_L04c_to_l14a": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l14a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Комната интервью. RGBA, x/y/w/h 1518/85/273/205, z 20."
+    },
+    "OBJ_L04c_to_l04d": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l04d.webp",
+      "width": 546,
+      "height": 330,
+      "description": "Гараж. RGBA, x/y/w/h 58/805/273/165, z 20."
+    },
+    "OBJ_L04c_to_l04e": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l04e.webp",
+      "width": 546,
+      "height": 330,
+      "description": "Комната отдыха. RGBA, x/y/w/h 423/805/273/165, z 20."
+    },
+    "OBJ_L04c_to_l06b": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04c/props/to_l06b.webp",
+      "width": 546,
+      "height": 330,
+      "description": "Хранилище улик. RGBA, x/y/w/h 788/805/273/165, z 20."
+    },
+    "BG_L04d_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · гараж. Камера L04d.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04d_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · гараж. Камера L04d.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L04d_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L04d.cam1."
+    },
+    "OBJ_L04d_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L04d_exit": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L04d_car": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04d/props/car.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Служебный автомобиль. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L04e_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната отдыха. Камера L04e.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L04e_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната отдыха. Камера L04e.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L04e_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L04e.cam1."
+    },
+    "OBJ_L04e_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L04e_rest": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/props/rest.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L04e_coffee": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l04e/props/coffee.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Сделать кофе. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L05_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · рабочая комната. Камера L05.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L05_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · рабочая комната. Камера L05.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L05_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L05.cam1."
+    },
+    "OBJ_L05_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L05_desk": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/props/desk.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Стол группы. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L05_board": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l05/props/board.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Доска расследования. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L06_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · архив. Камера L06.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L06_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · архив. Камера L06.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L06_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L06.cam1."
+    },
+    "OBJ_L06_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L06_terminal": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06/props/terminal.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Терминал выдачи. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L06b_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · хранилище улик. Камера L06b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L06b_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · хранилище улик. Камера L06b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L06b_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L06b.cam1."
+    },
+    "OBJ_L06b_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06b/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L06b_cabinet": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l06b/props/cabinet.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Шкаф материалов. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L07_day": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Саут-Харбор · место обнаружения Лены. Камера L07.cam1. Сдержанный кадр. Осмотр визуально прикрыт, без натурализма."
+    },
+    "BG_L07_night": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Саут-Харбор · место обнаружения Лены. Камера L07.cam1. Сдержанный кадр. Осмотр визуально прикрыт, без натурализма."
+    },
+    "BG_L07_rain": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/bg_rain.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Саут-Харбор · место обнаружения Лены. Камера L07.cam1. Сдержанный кадр. Осмотр визуально прикрыт, без натурализма."
+    },
+    "BG_L07_gentle": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/bg_gentle.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Саут-Харбор · место обнаружения Лены. Камера L07.cam1. Закрытая зона без изображения погибшей."
+    },
+    "BG_L07_preview": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Саут-Харбор · место обнаружения Лены. Нейтральный экстерьер, без тела."
+    },
+    "FX_L07_foreground": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L07.cam1."
+    },
+    "OBJ_L07_exit": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L07_plan": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/props/plan.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Общий план. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L07_screen": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/props/screen.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Закрытая зона. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "OBJ_L07_bag": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l07/props/bag.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Опечатанная сумка. RGBA, x/y/w/h 636/430/256/145, z 30."
+    },
+    "BG_L08a_day": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бюро экспертиз · медицинский зал. Камера L08a.cam1. Сдержанный кадр. Осмотр визуально прикрыт, без натурализма."
+    },
+    "BG_L08a_night": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бюро экспертиз · медицинский зал. Камера L08a.cam1. Сдержанный кадр. Осмотр визуально прикрыт, без натурализма."
+    },
+    "BG_L08a_gentle": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/bg_gentle.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бюро экспертиз · медицинский зал. Камера L08a.cam1. Закрытая зона без изображения погибшей."
+    },
+    "BG_L08a_preview": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Бюро экспертиз · медицинский зал. Нейтральный экстерьер, без тела."
+    },
+    "FX_L08a_foreground": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L08a.cam1."
+    },
+    "OBJ_L08a_exit": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L08a_to_l08b": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/props/to_l08b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Цифровая лаборатория. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L08a_report": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08a/props/report.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Медицинский стол. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L08b_day": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бюро экспертиз · цифровая лаборатория. Камера L08b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L08b_night": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бюро экспертиз · цифровая лаборатория. Камера L08b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L08b_foreground": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L08b.cam1."
+    },
+    "OBJ_L08b_to_l08a": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08b/props/to_l08a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Медицинский зал. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L08b_terminal": {
+      "pack": "04-harbor-forensics",
+      "path": "assets/campaign/scenes/l08b/props/terminal.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Терминал экспертиз. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L09_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Кевина · гостиная. Камера L09.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L09_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Кевина · гостиная. Камера L09.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L09_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Квартира Кевина · гостиная."
+    },
+    "FX_L09_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L09.cam1."
+    },
+    "OBJ_L09_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L09_cat": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l09/props/cat.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Кошка Мисо. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L10_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Салон Тесс · приватная зона. Камера L10.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L10_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Салон Тесс · приватная зона. Камера L10.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L10_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Салон Тесс · приватная зона."
+    },
+    "FX_L10_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L10.cam1."
+    },
+    "OBJ_L10_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L10_sketchbook": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l10/props/sketchbook.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Эскизы Айрис. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L11_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Лены. Камера L11.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L11_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Лены. Камера L11.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L11_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Квартира Лены."
+    },
+    "FX_L11_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L11.cam1."
+    },
+    "OBJ_L11_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L11_mug": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/props/mug.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Кружка Лены. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L11_plant": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11/props/plant.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Растение у окна. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L11b_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Роберта · кухня. Камера L11b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L11b_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Квартира Роберта · кухня. Камера L11b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L11b_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Квартира Роберта · кухня."
+    },
+    "FX_L11b_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L11b.cam1."
+    },
+    "OBJ_L11b_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L11b_kettle": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l11b/props/kettle.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Чайник. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L12a_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Автосервис · приёмка. Камера L12a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L12a_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Автосервис · приёмка. Камера L12a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L12a_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Автосервис · приёмка."
+    },
+    "FX_L12a_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L12a.cam1."
+    },
+    "OBJ_L12a_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L12a_worklog": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l12a/props/worklog.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Рабочий журнал. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L13_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прокуратура · кабинет Сары. Камера L13.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L13_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прокуратура · кабинет Сары. Камера L13.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L13_preview": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Прокуратура · кабинет Сары."
+    },
+    "FX_L13_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L13.cam1."
+    },
+    "OBJ_L13_exit": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L13_folders": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l13/props/folders.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Папки запросов. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L14a_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната интервью. Камера L14a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L14a_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната интервью. Камера L14a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L14a_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L14a.cam1."
+    },
+    "OBJ_L14a_to_l04c": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/props/to_l04c.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L14a_to_l14b": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/props/to_l14b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Комната наблюдения. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L14a_recorder": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14a/props/recorder.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Регистратор записи. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L14b_day": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната наблюдения. Камера L14b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L14b_night": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Штаб · комната наблюдения. Камера L14b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L14b_foreground": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L14b.cam1."
+    },
+    "OBJ_L14b_to_l14a": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14b/props/to_l14a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Комната интервью. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L14b_headphones": {
+      "pack": "03-police",
+      "path": "assets/campaign/scenes/l14b/props/headphones.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Экран записи. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L15a_day": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Нейтральная переговорная. Камера L15a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L15a_night": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Нейтральная переговорная. Камера L15a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L15a_preview": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Нейтральная переговорная."
+    },
+    "FX_L15a_foreground": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L15a.cam1."
+    },
+    "OBJ_L15a_exit": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L15a_water": {
+      "pack": "05-families-witnesses",
+      "path": "assets/campaign/scenes/l15a/props/water.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Вода и стаканы. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L16_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Центр помощи · приёмная. Камера L16.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L16_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Центр помощи · приёмная. Камера L16.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L16_preview": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Центр помощи · приёмная."
+    },
+    "FX_L16_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L16.cam1."
+    },
+    "OBJ_L16_exit": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L16_to_l16b": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/props/to_l16b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Служебная зона. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L16_drawings": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16/props/drawings.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Детские рисунки. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L16b_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Центр помощи · служебная зона. Камера L16b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L16b_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Центр помощи · служебная зона. Камера L16b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L16b_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L16b.cam1."
+    },
+    "OBJ_L16b_to_l16": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16b/props/to_l16.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Приёмная. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L16b_desk": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l16b/props/desk.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Стол диспетчера. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L17_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · коридор. Камера L17.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L17_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · коридор. Камера L17.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L17_preview": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. «Линия гавани» · коридор."
+    },
+    "FX_L17_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L17.cam1."
+    },
+    "OBJ_L17_exit": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L17_to_l17a": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/props/to_l17a.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Кабинет Кросса. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L17_to_l17b": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17/props/to_l17b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Кабинет Вейл. RGBA, x/y/w/h 788/85/273/205, z 20."
+    },
+    "BG_L17a_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17a/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · кабинет Кросса. Камера L17a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L17a_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17a/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · кабинет Кросса. Камера L17a.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L17a_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17a/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L17a.cam1."
+    },
+    "OBJ_L17a_to_l17": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17a/props/to_l17.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L17a_water": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17a/props/water.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Графин. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L17b_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · кабинет Вейл. Камера L17b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L17b_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "«Линия гавани» · кабинет Вейл. Камера L17b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L17b_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L17b.cam1."
+    },
+    "OBJ_L17b_to_l17": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17b/props/to_l17.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Коридор. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L17b_files": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l17b/props/files.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Папки отчётности. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L18_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Отдел городских контрактов. Камера L18.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L18_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Отдел городских контрактов. Камера L18.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L18_preview": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Отдел городских контрактов."
+    },
+    "FX_L18_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L18.cam1."
+    },
+    "OBJ_L18_exit": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L18_to_l18b": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/props/to_l18b.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Зал комиссии. RGBA, x/y/w/h 423/85/273/205, z 20."
+    },
+    "OBJ_L18_clock": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18/props/clock.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Часы в коридоре. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L18b_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18b/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Отдел контрактов · зал комиссии. Камера L18b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L18b_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18b/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Отдел контрактов · зал комиссии. Камера L18b.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "FX_L18b_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18b/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L18b.cam1."
+    },
+    "OBJ_L18b_to_l18": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18b/props/to_l18.webp",
+      "width": 546,
+      "height": 410,
+      "description": "Кабинет Харта. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L18b_minutes": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l18b/props/minutes.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Открытые материалы. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L19_day": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Редакция газеты. Камера L19.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L19_night": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Редакция газеты. Камера L19.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L19_preview": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Редакция газеты."
+    },
+    "FX_L19_foreground": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L19.cam1."
+    },
+    "OBJ_L19_exit": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L19_news": {
+      "pack": "06-institutions",
+      "path": "assets/campaign/scenes/l19/props/news.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Подшивка. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "BG_L20_day": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бар «Синий час». Камера L20.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L20_night": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Бар «Синий час». Камера L20.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L20_preview": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Бар «Синий час»."
+    },
+    "FX_L20_foreground": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L20.cam1."
+    },
+    "OBJ_L20_exit": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L20_rest": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/props/rest.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L20_supper": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l20/props/supper.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Заказать еду. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L21_day": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Кафе. Камера L21.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L21_night": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Кафе. Камера L21.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L21_preview": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Кафе."
+    },
+    "FX_L21_foreground": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L21.cam1."
+    },
+    "OBJ_L21_exit": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L21_cafe": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/props/cafe.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Заказать кофе. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L21_rest": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l21/props/rest.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "BG_L22_day": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/bg_day.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Пекарня Марты. Камера L22.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L22_night": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/bg_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Пекарня Марты. Камера L22.cam1. Чистый фон, без NPC, текста и интерактивных слоёв."
+    },
+    "BG_L22_preview": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/preview.webp",
+      "width": 768,
+      "height": 432,
+      "description": "Карточка места на карте. Пекарня Марты."
+    },
+    "FX_L22_foreground": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/foreground.webp",
+      "width": 1920,
+      "height": 1080,
+      "description": "Прозрачный передний план. L22.cam1."
+    },
+    "OBJ_L22_exit": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/props/exit.webp",
+      "width": 546,
+      "height": 410,
+      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+    },
+    "OBJ_L22_supper": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/props/supper.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Позавтракать. RGBA, x/y/w/h 80/430/256/145, z 30."
+    },
+    "OBJ_L22_bread": {
+      "pack": "07-ordinary-life",
+      "path": "assets/campaign/scenes/l22/props/bread.webp",
+      "width": 512,
+      "height": 290,
+      "description": "Хлеб. RGBA, x/y/w/h 358/430/256/145, z 30."
+    },
+    "ACT_P12_L05_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/l05_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марк Эллис. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L05.cam1."
+    },
+    "ACT_P02_L05_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/l05_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Виктория Рид. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L05.cam1."
+    },
+    "ACT_P13_L05_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p13/l05_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Эмма Стоун. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L05.cam1."
+    },
+    "ACT_P18_L05_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p18/l05_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Аманда Чен. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L05.cam1."
+    },
+    "ACT_P17_L07_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p17/l07_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Джей Лоусон. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L07.cam1."
+    },
+    "ACT_P32_L07_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p32/l07_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Эрик Форд. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L07.cam1."
+    },
+    "ACT_P17_L04a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p17/l04a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Джей Лоусон. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L04a.cam1."
+    },
+    "ACT_P32_L04a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p32/l04a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Эрик Форд. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L04a.cam1."
+    },
+    "ACT_P14_L08a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p14/l08a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Мира Кент. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L08a.cam1."
+    },
+    "ACT_P20_L09_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p20/l09_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Кевин Белл. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L09.cam1."
+    },
+    "ACT_P18_L09_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p18/l09_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Аманда Чен. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L09.cam1."
+    },
+    "ACT_P21_L10_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p21/l10_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Тесс Миллер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L10.cam1."
+    },
+    "ACT_P19_L06_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p19/l06_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Томас Рэй. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L06.cam1."
+    },
+    "ACT_P22_L11b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p22/l11b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Роберт Брукс. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L11b.cam1."
+    },
+    "ACT_P15_L08b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/l08b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Райан Парк. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L08b.cam1."
+    },
+    "ACT_P16_L13_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p16/l13_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Сара Митчелл. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L13.cam1."
+    },
+    "ACT_P10_L12a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p10/l12a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Ноа Коул. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L12a.cam1."
+    },
+    "ACT_P25_L12a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p25/l12a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Пол Нэш. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L12a.cam1."
+    },
+    "ACT_P10_L14a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p10/l14a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Ноа Коул. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L14a.cam1."
+    },
+    "ACT_P08_L14a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p08/l14a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Дэниел Кросс. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L14a.cam1."
+    },
+    "ACT_P31_L14a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p31/l14a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Льюис Кларк. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L14a.cam1."
+    },
+    "ACT_P30_L15a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p30/l15a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Джоан Ривз. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L15a.cam1."
+    },
+    "ACT_P06_L15a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p06/l15a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Вероника Лейн. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L15a.cam1."
+    },
+    "ACT_P26_L16_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p26/l16_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Элли Грей. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L16.cam1."
+    },
+    "ACT_P08_L17a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p08/l17a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Дэниел Кросс. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L17a.cam1."
+    },
+    "ACT_P09_L17b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p09/l17b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Мэриан Вейл. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L17b.cam1."
+    },
+    "ACT_P11_L18_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p11/l18_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Оуэн Харт. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L18.cam1."
+    },
+    "ACT_P24_L19_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p24/l19_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Лаура Фокс. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L19.cam1."
+    },
+    "ACT_P26_L16b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p26/l16b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Элли Грей. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L16b.cam1."
+    },
+    "ACT_P02_L03_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/l03_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Виктория Рид. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L03.cam1."
+    },
+    "ACT_P27_L01a_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p27/l01a_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01a.cam1."
+    },
+    "ACT_P27_L01b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p27/l01b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01b.cam1."
+    },
+    "ACT_P02_L01b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/l01b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Виктория Рид. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01b.cam1."
+    },
+    "ACT_P27_L01c_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p27/l01c_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L01c.cam1."
+    },
+    "ACT_P27_L22_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p27/l22_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марта Мерсер. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L22.cam1."
+    },
+    "ACT_P28_L20_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p28/l20_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Бен Уолш. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L20.cam1."
+    },
+    "ACT_P15_L20_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p15/l20_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Райан Парк. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L20.cam1."
+    },
+    "ACT_P29_L21_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p29/l21_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Нина Росс. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L21.cam1."
+    },
+    "ACT_P02_L21_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/l21_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Виктория Рид. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L21.cam1."
+    },
+    "ACT_P02_L02_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p02/l02_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Виктория Рид. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L02.cam1."
+    },
+    "ACT_P12_L04b_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/actors/p12/l04b_neutral.png",
+      "width": 290,
+      "height": 840,
+      "description": "Марк Эллис. Вертикальный RGBA. Привязка к центру стоп, надписи отсутствуют. Камера L04b.cam1."
+    },
+    "PR_P01_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_home_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_home_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_rain_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_rain_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_archive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_archive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_work_attentive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_work_attentive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_work_tired": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_work_tired.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P01_work_restrained_smile": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p01_work_restrained_smile.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Алекс Мерсер · Оперативный детектив."
+    },
+    "PR_P02_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_home_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_home_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_rain_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_rain_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_archive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_archive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_work_attentive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_work_attentive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_work_tired": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_work_tired.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P02_work_restrained_smile": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p02_work_restrained_smile.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Виктория Рид · Ведущая по делу."
+    },
+    "PR_P03_alive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p03_alive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Нора Белл · Архивное дело."
+    },
+    "PR_P04_alive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p04_alive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Айрис Шоу · Архивное дело."
+    },
+    "PR_P05_alive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p05_alive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Лена Брукс · Первичное дело."
+    },
+    "PR_P06_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p06_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Вероника Лейн · Администратор клиники."
+    },
+    "PR_P06_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p06_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Вероника Лейн · Администратор клиники."
+    },
+    "PR_P07_alive": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p07_alive.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Софи Грант · Отдельная проверка."
+    },
+    "PR_P08_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p08_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Дэниел Кросс · Руководитель сопровождения."
+    },
+    "PR_P08_interview_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p08_interview_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Дэниел Кросс · Руководитель сопровождения."
+    },
+    "PR_P08_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p08_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Дэниел Кросс · Руководитель сопровождения."
+    },
+    "PR_P08_work_concerned": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p08_work_concerned.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Дэниел Кросс · Руководитель сопровождения."
+    },
+    "PR_P09_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p09_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мэриан Вейл · Финансовый директор."
+    },
+    "PR_P09_interview_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p09_interview_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мэриан Вейл · Финансовый директор."
+    },
+    "PR_P09_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p09_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мэриан Вейл · Финансовый директор."
+    },
+    "PR_P09_work_concerned": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p09_work_concerned.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мэриан Вейл · Финансовый директор."
+    },
+    "PR_P10_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p10_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Ноа Коул · Механик."
+    },
+    "PR_P10_interview_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p10_interview_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Ноа Коул · Механик."
+    },
+    "PR_P10_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p10_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Ноа Коул · Механик."
+    },
+    "PR_P10_work_concerned": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p10_work_concerned.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Ноа Коул · Механик."
+    },
+    "PR_P11_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p11_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Оуэн Харт · Куратор контракта."
+    },
+    "PR_P11_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p11_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Оуэн Харт · Куратор контракта."
+    },
+    "PR_P12_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p12_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Марк Эллис · Капитан."
+    },
+    "PR_P12_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p12_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Марк Эллис · Капитан."
+    },
+    "PR_P13_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p13_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Эмма Стоун · Аналитик."
+    },
+    "PR_P13_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p13_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Эмма Стоун · Аналитик."
+    },
+    "PR_P14_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p14_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мира Кент · Судебный медик."
+    },
+    "PR_P14_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p14_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Мира Кент · Судебный медик."
+    },
+    "PR_P15_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p15_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Райан Парк · Цифровой эксперт."
+    },
+    "PR_P15_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p15_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Райан Парк · Цифровой эксперт."
+    },
+    "PR_P16_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p16_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Сара Митчелл · Прокурор."
+    },
+    "PR_P16_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p16_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Сара Митчелл · Прокурор."
+    },
+    "PR_P17_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p17_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Джей Лоусон · Патрульный."
+    },
+    "PR_P17_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p17_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Джей Лоусон · Патрульный."
+    },
+    "PR_P18_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p18_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Аманда Чен · Связь с семьями."
+    },
+    "PR_P18_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p18_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Аманда Чен · Связь с семьями."
+    },
+    "PR_P19_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p19_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Томас Рэй · Архивист."
+    },
+    "PR_P19_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p19_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Томас Рэй · Архивист."
+    },
+    "PR_P20_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p20_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Кевин Белл · Брат Норы."
+    },
+    "PR_P20_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p20_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Кевин Белл · Брат Норы."
+    },
+    "PR_P21_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p21_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Тесс Миллер · Подруга Айрис."
+    },
+    "PR_P21_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p21_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Тесс Миллер · Подруга Айрис."
+    },
+    "PR_P22_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p22_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Роберт Брукс · Отец Лены."
+    },
+    "PR_P22_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p22_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Роберт Брукс · Отец Лены."
+    },
+    "PR_P23_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p23_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Рут Лейн · Сестра Вероники."
+    },
+    "PR_P23_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p23_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Рут Лейн · Сестра Вероники."
+    },
+    "PR_P24_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p24_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Лаура Фокс · Журналист."
+    },
+    "PR_P24_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p24_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Лаура Фокс · Журналист."
+    },
+    "PR_P25_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p25_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Пол Нэш · Начальник смены."
+    },
+    "PR_P25_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p25_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Пол Нэш · Начальник смены."
+    },
+    "PR_P26_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p26_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Элли Грей · Сотрудница центра."
+    },
+    "PR_P26_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p26_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Элли Грей · Сотрудница центра."
+    },
+    "PR_P27_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p27_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Марта Мерсер · Мать Алекса."
+    },
+    "PR_P27_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p27_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Марта Мерсер · Мать Алекса."
+    },
+    "PR_P28_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p28_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Бен Уолш · Владелец бара."
+    },
+    "PR_P28_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p28_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Бен Уолш · Владелец бара."
+    },
+    "PR_P29_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p29_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Нина Росс · Бариста."
+    },
+    "PR_P29_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p29_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Нина Росс · Бариста."
+    },
+    "PR_P30_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p30_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Джоан Ривз · Адвокат Вероники."
+    },
+    "PR_P30_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p30_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Джоан Ривз · Адвокат Вероники."
+    },
+    "PR_P31_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p31_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Льюис Кларк · Адвокат."
+    },
+    "PR_P31_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p31_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Льюис Кларк · Адвокат."
+    },
+    "PR_P32_work_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p32_work_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Эрик Форд · Муниципальный техник."
+    },
+    "PR_P32_casual_neutral": {
+      "pack": "08-characters",
+      "path": "assets/campaign/portraits/p32_casual_neutral.webp",
+      "width": 512,
+      "height": 640,
+      "description": "Эрик Форд · Муниципальный техник."
+    },
+    "DOC_E01": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e01.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Протокол обнаружения Лены. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E01a": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e01a.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Дополнение к журналу. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E02": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e02.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Опись имущества Лены. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E03": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e03.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Заключение по Лене. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E04": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e04.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Архивное дело Норы. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E05": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e05.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Семейное фото Норы. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E06": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e06.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Жалоба Норы HL-260512-07. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E07": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e07.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Первичное дело Айрис. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E08": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e08.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Голосовое Айрис. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E09": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e09.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Сообщения с угрозами. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E10": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e10.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Рабочая запись о выезде. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E11": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e11.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Показание Пола Нэша. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E12": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e12.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Сообщение Лены отцу. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E13": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e13.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Рабочая таблица Лены. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E14": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e14.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Происхождение рабочей таблицы. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E15": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e15.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Заявление о пропаже Вероники. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E16": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e16.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Отдельное дело Софи. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E17": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e17.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Подтверждение безопасности Софи. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E18": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e18.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Служебное замечание Элли. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E19": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e19.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Отчёт об оказанных услугах. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E20": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e20.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Сводный финансовый отчёт. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E21": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e21.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Запись рассмотрения жалоб. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E22": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e22.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Публичный протокол комиссии. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E23": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e23.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Заявление Вероники. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E24": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e24.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Дополнение по Норе. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E25": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e25.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Первое интервью Кросса. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E26": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e26.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Дополнение по Айрис. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E27": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e27.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Подтверждение безопасности Вероники. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E28": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e28.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Элли о встрече Лены. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E29": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e29.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Служебная запись о встрече Лены. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E30": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e30.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Обращение Айрис HL-260819-03. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E31": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e31.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Подтверждённый контакт Айрис. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E32": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e32.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Рассмотрение жалобы Норы. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E33": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e33.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Материалы Вейл через защитника. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E34": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e34.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Сверка названия подрядчика. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E35": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e35.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Сравнительное заключение. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E36": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e36.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Дополнение Кросса. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "DOC_E37": {
+      "pack": "09-documents",
+      "path": "assets/campaign/documents/e37.webp",
+      "width": 1200,
+      "height": 900,
+      "description": "Показание Эрика Форда. Иллюстрация, бланк или фактура. Текст, статусы и даты выводит движок."
+    },
+    "OBJ_E02_bag": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/e02_bag.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Опечатанная серо-синяя сумка. RGBA."
+    },
+    "OBJ_E02_pass": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/e02_pass.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Пропуск Harbor Line. RGBA."
+    },
+    "OBJ_E05_photo": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/e05_photo.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Нора, брат и Мисо на подоконнике. RGBA."
+    },
+    "OBJ_P04_sketchbook": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p04_sketchbook.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Блокнот Айрис с эскизами причёсок. RGBA."
+    },
+    "OBJ_P05_mug": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p05_mug.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Кружка Лены. RGBA."
+    },
+    "OBJ_P05_plant": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p05_plant.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Растение Лены у окна. RGBA."
+    },
+    "OBJ_P01_badge": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p01_badge.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Жетон Алекса. RGBA."
+    },
+    "OBJ_P01_keys": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p01_keys.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Ключи Алекса. RGBA."
+    },
+    "OBJ_P01_photo": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p01_photo.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Фотография Алекса и Виктории. RGBA."
+    },
+    "OBJ_P01_phone": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p01_phone.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Телефон Алекса. RGBA."
+    },
+    "OBJ_P02_watch": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p02_watch.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Часы Виктории. RGBA."
+    },
+    "OBJ_P02_notebook": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p02_notebook.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Блокнот Виктории. RGBA."
+    },
+    "OBJ_P02_mug": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/p02_mug.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Кружка Виктории. RGBA."
+    },
+    "OBJ_KIT_flashlight": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/kit_flashlight.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Фонарь. RGBA."
+    },
+    "OBJ_KIT_gloves": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/kit_gloves.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Перчатки. RGBA."
+    },
+    "OBJ_KIT_bag": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/kit_bag.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Пакет улик. RGBA."
+    },
+    "OBJ_KIT_seal": {
+      "pack": "09-documents",
+      "path": "assets/campaign/objects/kit_seal.webp",
+      "width": 768,
+      "height": 768,
+      "description": "Служебная печать. RGBA."
+    },
+    "UI_map_pin": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/map_pin.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_clock": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/clock.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_journal": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/journal.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_evidence": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/evidence.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_person": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/person.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_location": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/location.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_hypothesis": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/hypothesis.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_task": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/task.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_request": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/request.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_call": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/call.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_fatigue": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/fatigue.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_consent": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/consent.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_lock": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/lock.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_warning": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/warning.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "UI_review": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/ui/review.webp",
+      "width": 128,
+      "height": 128,
+      "description": "Прозрачная монохромная иконка."
+    },
+    "AUD_rain": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/rain.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_traffic": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/traffic.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_steps": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/steps.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_office": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/office.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_lab": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/lab.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_cafe": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/cafe.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_call": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/call.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_notification": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/notification.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_bar": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/bar.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_music": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/music.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "AUD_car": {
+      "pack": "10-ui-audio",
+      "path": "assets/campaign/audio/car.ogg",
+      "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    }
+  }
+}

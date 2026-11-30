@@ -1,8 +1,20 @@
-# TKGame — True Crime Engine 0.03
-Технический sandbox без сюжета и художественных ассетов.
+# TKGame · Ни одна не исчезла
 
-Запуск: `npm install`, `npm run serve`, открыть http://localhost:4173/.
-Тесты: `npm test`; браузерные: `npx playwright install chromium`, `npm run test:browser`.
-GitHub Actions запускает проверки на push/PR. Публикация Pages требует настройки источника GitHub Actions и ручного запуска workflow Pages.
-Стандарт графики: [docs/ASSET_STANDARD.md](docs/ASSET_STANDARD.md).
-Архитектура: [docs/ENGINE.md](docs/ENGINE.md).
+Браузерный детектив в Брейвенпорте. Первая кампания начинается утром 9 ноября с телефонного звонка Виктории Рид. Игрок перемещается по городу, беседует со свидетелями, регистрирует доказательства, заказывает экспертизы и представляет прокурору пакеты по отдельным эпизодам.
+
+## Запуск
+
+```bash
+npm install
+npm run serve
+```
+
+Откройте http://localhost:4173/. Предыдущий технический стенд доступен по `/sandbox.html` со своим форматом сохранения.
+
+- `npm test` — правила и сквозные проверки четырёх рабочих исходов.
+- `npm run validate:assets` — камеры, каталоги и подключённые паки.
+- `npx playwright install chromium`, затем `npm run test:browser` — тесты браузера.
+- [Паки для дизайнера](docs/CAMPAIGN_ASSET_PACKS.md) и [каталог слотов](docs/CAMPAIGN_ASSET_CATALOG.json).
+- [Архитектура](docs/ENGINE.md).
+
+Сюжет и интеракции работают с процедурной картой, текстом и геометрическими заглушками. Художественные паки подхватываются отдельно.
