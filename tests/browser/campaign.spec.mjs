@@ -223,8 +223,7 @@ test("illustrated foyer: published art, calibrated interaction and capture", asy
   }
   await page.screenshot({ path: testInfo.outputPath("foyer-1920x1080.png"), animations: "disabled" });
   await camera.locator('[data-id="keys"]').click();
-  await expect(page.locator("#modal")).toContainText("ключи и жетон");
-  await page.keyboard.press("Escape");
+  await expect(page.locator("#notice")).toContainText("ключи и жетон");
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.screenshot({ path: testInfo.outputPath("foyer-1280x800.png"), animations: "disabled" });
   await camera.locator('[data-id="to_l01b"]').click();
