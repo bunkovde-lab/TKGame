@@ -29,7 +29,7 @@ export function sceneArt(room, cast, state) {
       tabindex="0" aria-label="${escape(label)}" ${locked ? 'aria-disabled="true"' : ""}>
       <title>${escape(label)}</title>
       <rect class="hotspot" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>
-      ${svgImage(object.asset, x, y, w, h)}
+      ${room.id === "L04d" && id === "car" ? (locked ? "" : '<ellipse cx="' + (x+w/2) + '" cy="' + (y+h*.91) + '" rx="' + (w*.40) + '" ry="' + (h*.075) + '" fill="#000" opacity=".45" pointer-events="none"/>' + svgImage("OBJ_car_alex_front_3q", x, y, w, h)) : svgImage(object.asset, x, y, w, h)}
       ${artMarker(x + w / 2, y + h / 2, label, glyph(object))}</g>` };
   });
   cast.forEach(({ person, scene }) => {

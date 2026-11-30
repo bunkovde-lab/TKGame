@@ -1,0 +1,59 @@
+{
+  "assets": {
+    "BG_L04a_night": {
+      "path": "assets/campaign/scenes/l04a/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L04a_preview": {
+      "path": "assets/campaign/scenes/l04a/preview.webp",
+      "width": 768,
+      "height": 432
+    },
+    "BG_L04b_night": {
+      "path": "assets/campaign/scenes/l04b/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L04c_night": {
+      "path": "assets/campaign/scenes/l04c/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L04d_night": {
+      "path": "assets/campaign/scenes/l04d/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L04e_night": {
+      "path": "assets/campaign/scenes/l04e/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L05_night": {
+      "path": "assets/campaign/scenes/l05/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L06_night": {
+      "path": "assets/campaign/scenes/l06/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L06b_night": {
+      "path": "assets/campaign/scenes/l06b/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L14a_night": {
+      "path": "assets/campaign/scenes/l14a/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L14b_night": {
+      "path": "assets/campaign/scenes/l14b/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    }
+  }
+}

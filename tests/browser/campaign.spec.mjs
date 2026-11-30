@@ -332,3 +332,34 @@ test("car cabin: enter from home, decode art, use navigator and return", async (
   await dock(page).getByRole("button", { name: "Выйти из машины", exact: true }).click();
   await expect(heading(page, "Дом Алекса · у подъезда")).toBeVisible();
 });
+
+
+test("HQ art: every room, calibrated doors, parked car and map", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
+  await object(page, "car");
+  await nav(page, "Карта города");
+  await main(page).locator('.results [data-id="b0"]').click();
+  await expect(page.locator(".destination .place-preview-image")).toHaveAttribute("src", /l04a\/preview\.webp$/);
+  await button(page, "Поехать").click();
+  await dock(page).getByRole("button", { name: "Выйти из машины" }).click();
+  await main(page).getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(heading(page, "Штаб · вестибюль")).toBeVisible();
+  await object(page, "to_l04c");
+  await object(page, "to_l05");
+  for (const id of ["L04a","L04b","L04c","L04d","L04e","L05","L06","L06b","L14a","L14b"]) {
+    await dock(page).locator('[data-action="walk"][data-id="' + id + '"]').click();
+    const camera = page.locator('.location-stage[data-room="' + id + '"] .scene-art-ready');
+    const href = await camera.locator('image[href$="/' + id.toLowerCase() + '/bg_night.webp"]').getAttribute("href");
+    expect(await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth,img.naturalHeight]; }, href)).toEqual([1920,1080]);
+    if (id === "L04d") await expect(camera.locator('image[href$="/vehicles/alex/front_3q.webp"]')).toHaveCount(1);
+    await page.screenshot({ path: testInfo.outputPath("hq-" + id + ".png"), animations: "disabled" });
+  }
+  await dock(page).locator('[data-action="walk"][data-id="L04e"]').click();
+  await object(page, "rest");
+  await expect(page.locator("#notice")).toContainText("Короткий отдых");
+  await dock(page).locator('[data-action="walk"][data-id="L04d"]').click();
+  await object(page, "car");
+  await expect(page.locator('.location-stage[data-room="L03"]')).toBeVisible();
+});
