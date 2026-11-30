@@ -34,6 +34,41 @@
       "path": "assets/campaign/interface/handset/map.webp",
       "width": 192,
       "height": 192
+    },
+    "UI_shell_header": {
+      "path": "assets/campaign/interface/shell/shell_header.webp",
+      "width": 2048,
+      "height": 160
+    },
+    "UI_shell_sidebar": {
+      "path": "assets/campaign/interface/shell/shell_sidebar.webp",
+      "width": 288,
+      "height": 1536
+    },
+    "UI_shell_footer": {
+      "path": "assets/campaign/interface/shell/shell_footer.webp",
+      "width": 2048,
+      "height": 220
+    },
+    "UI_sheet_header": {
+      "path": "assets/campaign/interface/shell/sheet_header.webp",
+      "width": 1440,
+      "height": 220
+    },
+    "BG_menu_case": {
+      "path": "assets/campaign/interface/menus/case.webp",
+      "width": 1600,
+      "height": 440
+    },
+    "BG_menu_files": {
+      "path": "assets/campaign/interface/menus/files.webp",
+      "width": 1600,
+      "height": 440
+    },
+    "BG_menu_workspace": {
+      "path": "assets/campaign/interface/menus/workspace.webp",
+      "width": 1600,
+      "height": 440
     }
   }
 }
