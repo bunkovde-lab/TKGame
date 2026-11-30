@@ -44,6 +44,36 @@
       "path": "assets/campaign/scenes/l01g/preview.webp",
       "width": 768,
       "height": 432
+    },
+    "OBJ_car_alex_front_3q": {
+      "path": "assets/campaign/vehicles/alex/front_3q.webp",
+      "width": 1280,
+      "height": 768
+    },
+    "OBJ_car_alex_rear_3q": {
+      "path": "assets/campaign/vehicles/alex/rear_3q.webp",
+      "width": 1280,
+      "height": 768
+    },
+    "OBJ_car_alex_side": {
+      "path": "assets/campaign/vehicles/alex/side.webp",
+      "width": 1280,
+      "height": 768
+    },
+    "OBJ_car_alex_front": {
+      "path": "assets/campaign/vehicles/alex/front.webp",
+      "width": 1280,
+      "height": 768
+    },
+    "OBJ_car_alex_rear": {
+      "path": "assets/campaign/vehicles/alex/rear.webp",
+      "width": 1280,
+      "height": 768
+    },
+    "BG_L03_night": {
+      "path": "assets/campaign/scenes/l03/bg_night.webp",
+      "width": 1920,
+      "height": 1080
     }
   }
 }

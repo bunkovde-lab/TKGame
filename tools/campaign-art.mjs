@@ -36,6 +36,12 @@ for (const [id, title] of Object.entries({
 })) entry(interfacePack, "BG_menu_" + id, "interface/menus/" + id + ".webp", 1600, 440,
   title + " · атмосферная панорама для верхней части экрана.");
 
+// Reusable Alex vehicle sprites, common canvas and ground anchor.
+for (const [angle, label] of [["front_3q","Спереди 3/4"],["rear_3q","Сзади 3/4"],["side","Сбоку"],["front","Спереди"],["rear","Сзади"]]) {
+  entry("02-home-transport", "OBJ_car_alex_" + angle, "vehicles/alex/" + angle + ".webp", 1280, 768,
+    "Автомобиль Алекса · " + label + ". RGBA, опорная точка 640/700. Без окружения.");
+}
+
 const packs = {
   home: "02-home-transport", victoria: "02-home-transport",
   b0: "03-police", harbor: "04-harbor-forensics", b6: "04-harbor-forensics",

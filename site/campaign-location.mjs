@@ -36,12 +36,13 @@ export function locationDock(state, view) {
   const current = roomId(state);
   const place = places[state.place];
   if (state.car.inside) return [
+    tile({ label: "Салон", iconId: "car", key: roomImage(rooms.L03, state), action: "view", id: "scene", active: true }),
     tile({ label: "Навигатор", iconId: "map", action: "view", id: "map" }),
     tile({ label: "Выйти из машины", iconId: "exit", action: "leave" }),
   ].join("");
   if (!current) return [
     tile({ label: openPlace(state, place) ? "Войти" : "Вход закрыт", iconId: "door", key: roomImage(rooms[place.entrance ?? place.rooms[0]], state), action: "enter", locked: !openPlace(state, place) }),
-    ...(state.car.place === state.place ? [tile({ label: "Сесть в автомобиль", iconId: "car", action: "car" })] : []),
+    ...(state.car.place === state.place ? [tile({ label: "Сесть в автомобиль", iconId: "car", key: "OBJ_car_alex_front_3q", action: "car" })] : []),
     tile({ label: "Карта города", iconId: "map", action: "view", id: "map" }),
   ].join("");
   const ready = new Set(reachableRooms(state));

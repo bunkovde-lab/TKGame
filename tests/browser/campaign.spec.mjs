@@ -304,3 +304,31 @@ test("bar: map preview, evening travel, illustrated room and amenities", async (
   await object(page, "exit");
   await expect(main(page).getByRole("button", { name: "Войти", exact: true })).toBeVisible();
 });
+
+
+test("car cabin: enter from home, decode art, use navigator and return", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
+  await object(page, "car");
+  const camera = page.locator('.location-stage[data-room="L03"] .campaign-scene');
+  await expect(camera).toHaveClass(/scene-art-ready/);
+  const href = await camera.locator('image[href$="/l03/bg_night.webp"]').getAttribute("href");
+  expect(await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth, img.naturalHeight]; }, href)).toEqual([1920,1080]);
+  for (const angle of ["front_3q","rear_3q","side","front","rear"]) {
+    expect(await page.evaluate(async a => { const img = new Image(); img.src = "assets/campaign/vehicles/alex/" + a + ".webp"; await img.decode(); return [img.naturalWidth,img.naturalHeight]; }, angle)).toEqual([1280,768]);
+  }
+  await page.screenshot({ path: testInfo.outputPath("car-cabin-1920x1080.png"), animations: "disabled" });
+  await object(page, "dashboard");
+  await expect(page.locator("#notice")).toContainText("Двигатель выключен");
+  await object(page, "radio");
+  await expect(page.locator("#notice")).toContainText("Дежурный канал");
+  await object(page, "glovebox");
+  await expect(page.locator("#notice")).toContainText("Бланки");
+  await object(page, "navigator");
+  await expect(page.locator(".map")).toBeVisible();
+  await dock(page).getByRole("button", { name: "К локации", exact: true }).click();
+  await expect(camera).toBeVisible();
+  await dock(page).getByRole("button", { name: "Выйти из машины", exact: true }).click();
+  await expect(heading(page, "Дом Алекса · у подъезда")).toBeVisible();
+});

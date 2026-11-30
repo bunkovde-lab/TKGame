@@ -1062,30 +1062,30 @@
     "OBJ_L03_exit": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l03/props/exit.webp",
-      "width": 546,
-      "height": 410,
-      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+      "width": 344,
+      "height": 260,
+      "description": "На улицу. RGBA, x/y/w/h 110/510/172/130, z 20."
     },
     "OBJ_L03_dashboard": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l03/props/dashboard.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Приборная панель. RGBA, x/y/w/h 80/430/256/145, z 30."
+      "width": 604,
+      "height": 270,
+      "description": "Приборная панель. RGBA, x/y/w/h 456/426/302/135, z 30."
     },
     "OBJ_L03_radio": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l03/props/radio.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Радиостанция. RGBA, x/y/w/h 358/430/256/145, z 30."
+      "width": 566,
+      "height": 192,
+      "description": "Радиостанция. RGBA, x/y/w/h 885/618/283/96, z 30."
     },
     "OBJ_L03_glovebox": {
       "pack": "02-home-transport",
       "path": "assets/campaign/scenes/l03/props/glovebox.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Бардачок. RGBA, x/y/w/h 636/430/256/145, z 30."
+      "width": 600,
+      "height": 320,
+      "description": "Бардачок. RGBA, x/y/w/h 1280/614/300/160, z 30."
     },
     "BG_L04a_day": {
       "pack": "03-police",
@@ -3829,6 +3829,48 @@
       "pack": "10-ui-audio",
       "path": "assets/campaign/audio/car.ogg",
       "description": "Фоновая петля или короткий звуковой сигнал, без скачков громкости."
+    },
+    "OBJ_L03_navigator": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/scenes/l03/props/navigator.webp",
+      "description": "Навигатор. RGBA, x/y/w/h 875/390/307/125, z 30.",
+      "width": 614,
+      "height": 250
+    },
+    "OBJ_car_alex_front_3q": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/vehicles/alex/front_3q.webp",
+      "width": 1280,
+      "height": 768,
+      "description": "Автомобиль Алекса · Спереди 3/4. RGBA, опорная точка 640/700. Без окружения."
+    },
+    "OBJ_car_alex_rear_3q": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/vehicles/alex/rear_3q.webp",
+      "width": 1280,
+      "height": 768,
+      "description": "Автомобиль Алекса · Сзади 3/4. RGBA, опорная точка 640/700. Без окружения."
+    },
+    "OBJ_car_alex_side": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/vehicles/alex/side.webp",
+      "width": 1280,
+      "height": 768,
+      "description": "Автомобиль Алекса · Сбоку. RGBA, опорная точка 640/700. Без окружения."
+    },
+    "OBJ_car_alex_front": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/vehicles/alex/front.webp",
+      "width": 1280,
+      "height": 768,
+      "description": "Автомобиль Алекса · Спереди. RGBA, опорная точка 640/700. Без окружения."
+    },
+    "OBJ_car_alex_rear": {
+      "pack": "02-home-transport",
+      "path": "assets/campaign/vehicles/alex/rear.webp",
+      "width": 1280,
+      "height": 768,
+      "description": "Автомобиль Алекса · Сзади. RGBA, опорная точка 640/700. Без окружения."
     }
   }
 }
