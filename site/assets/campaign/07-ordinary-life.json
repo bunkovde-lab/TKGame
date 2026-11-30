@@ -1,0 +1,14 @@
+{
+  "assets": {
+    "BG_L20_night": {
+      "path": "assets/campaign/scenes/l20/bg_night.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "BG_L20_preview": {
+      "path": "assets/campaign/scenes/l20/preview.webp",
+      "width": 768,
+      "height": 432
+    }
+  }
+}

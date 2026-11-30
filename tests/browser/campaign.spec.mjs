@@ -271,3 +271,36 @@ test("apartment cards move the player and keep the call and save connected to th
   await object(page, "to_l01a");
   await expect(heading(page, "Дом Алекса · прихожая")).toBeVisible();
 });
+
+
+test("bar: map preview, evening travel, illustrated room and amenities", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  await button(page, "Ждать").click();
+  await button(page, "8 часов").click();
+  for (let i = 0; i < 2; i++) {
+    await button(page, "Ждать").click();
+    await button(page, "60 мин").click();
+  }
+  await dock(page).getByRole("button", { name: "Выход", exact: true }).click();
+  await object(page, "car");
+  await nav(page, "Карта города");
+  await main(page).locator('.results [data-id="bar"]').click();
+  await expect(page.locator(".destination .place-preview-image")).toHaveAttribute("src", /l20\/preview\.webp$/);
+  await page.screenshot({ path: testInfo.outputPath("bar-map.png"), animations: "disabled" });
+  await button(page, "Поехать").click();
+  await dock(page).getByRole("button", { name: "Выйти из машины" }).click();
+  await main(page).getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(heading(page, "Бар «Синий час»")).toBeVisible();
+  const camera = page.locator(".campaign-scene");
+  await expect(camera).toHaveClass(/scene-art-ready/);
+  const href = await camera.locator('image[href$="/l20/bg_night.webp"]').getAttribute("href");
+  expect(await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return [img.naturalWidth, img.naturalHeight]; }, href)).toEqual([1920, 1080]);
+  await page.screenshot({ path: testInfo.outputPath("bar-room-1920x1080.png"), animations: "disabled" });
+  await object(page, "rest");
+  await expect(page.locator("#notice")).toContainText("Короткий отдых");
+  await object(page, "supper");
+  await expect(page.locator("#notice")).toContainText("Вы поели");
+  await object(page, "exit");
+  await expect(main(page).getByRole("button", { name: "Войти", exact: true })).toBeVisible();
+});

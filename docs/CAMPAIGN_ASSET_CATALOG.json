@@ -2343,23 +2343,23 @@
     "OBJ_L20_exit": {
       "pack": "07-ordinary-life",
       "path": "assets/campaign/scenes/l20/props/exit.webp",
-      "width": 546,
-      "height": 410,
-      "description": "На улицу. RGBA, x/y/w/h 58/85/273/205, z 20."
+      "width": 332,
+      "height": 672,
+      "description": "На улицу. RGBA, x/y/w/h 1088/260/166/336, z 20."
     },
     "OBJ_L20_rest": {
       "pack": "07-ordinary-life",
       "path": "assets/campaign/scenes/l20/props/rest.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 80/430/256/145, z 30."
+      "width": 560,
+      "height": 370,
+      "description": "Передохнуть 30 минут. RGBA, x/y/w/h 325/563/280/185, z 30."
     },
     "OBJ_L20_supper": {
       "pack": "07-ordinary-life",
       "path": "assets/campaign/scenes/l20/props/supper.webp",
-      "width": 512,
-      "height": 290,
-      "description": "Заказать еду. RGBA, x/y/w/h 358/430/256/145, z 30."
+      "width": 520,
+      "height": 360,
+      "description": "Заказать еду. RGBA, x/y/w/h 1450/440/260/180, z 30."
     },
     "BG_L21_day": {
       "pack": "07-ordinary-life",
