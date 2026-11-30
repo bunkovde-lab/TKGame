@@ -1,4 +1,4 @@
-# TKGame — True Crime Engine 0.01
+# TKGame — True Crime Engine 0.03
 Технический sandbox без сюжета и художественных ассетов.
 
 Запуск: `npm install`, `npm run serve`, открыть http://localhost:4173/.
